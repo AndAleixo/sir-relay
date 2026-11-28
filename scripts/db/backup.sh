@@ -30,8 +30,10 @@ dump_db() {
 
 dump_db sirrelay
 
-if "${COMPOSE[@]}" exec -T postgres \
-  psql -U sirrelay -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = 'umami'" | grep -q 1; then
+# Same check as ensure_umami_database — no `psql | grep -q` under pipefail.
+umami_exists="$("${COMPOSE[@]}" exec -T postgres \
+  psql -U sirrelay -d postgres -Atc "SELECT 1 FROM pg_database WHERE datname = 'umami'" || true)"
+if [[ "$umami_exists" == "1" ]]; then
   dump_db umami
 else
   echo "→ skip umami (database not present)"

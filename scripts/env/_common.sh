@@ -76,13 +76,16 @@ wait_postgres_compose() {
 }
 
 # Extra DB for Umami on the same Postgres (idempotent). Pass compose argv, e.g. ensure_umami_database "${COMPOSE[@]}".
+# Avoid `psql | grep -q` under pipefail: grep exits early → SIGPIPE → false negative → CREATE fails.
 ensure_umami_database() {
   local -a cmd=( "$@" )
   if [[ ${#cmd[@]} -eq 0 ]]; then
     cmd=( "${COMPOSE[@]}" )
   fi
-  if "${cmd[@]}" exec -T postgres \
-    psql -U sirrelay -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = 'umami'" | grep -q 1; then
+  local exists
+  exists="$("${cmd[@]}" exec -T postgres \
+    psql -U sirrelay -d postgres -Atc "SELECT 1 FROM pg_database WHERE datname = 'umami'" || true)"
+  if [[ "$exists" == "1" ]]; then
     return 0
   fi
   echo "→ create database umami"

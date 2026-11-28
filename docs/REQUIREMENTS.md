@@ -507,7 +507,7 @@ Runbook: [DEPLOY-DIGITALOCEAN.md](./DEPLOY-DIGITALOCEAN.md) (firewall · SSH · 
 
 | ID | Requirement | Acceptance criteria |
 |----|-------------|---------------------|
-| P2-BAK-01 | Scripts | `scripts/db/backup.sh` (`pg_dump` → gzip `backups/{sirrelay,umami}-YYYYMMDD-HHMM.sql.gz`; skips `umami` if DB missing) · `scripts/db/restore.sh` (stop app/umami → restore matching DB → restart) · `scripts/db/backup-offsite.sh` (rclone both patterns); documented in README + [DEPLOY-DIGITALOCEAN.md §9.1](./DEPLOY-DIGITALOCEAN.md) |
+| P2-BAK-01 | Scripts | `scripts/db/backup.sh` (`pg_dump` → gzip `~/sir-backups/sirrelay/{sirrelay,umami}-YYYYMMDD-HHMM.sql.gz`; skips `umami` if DB missing) · `scripts/db/restore.sh` (stop app/umami → restore matching DB → restart) · `scripts/db/backup-offsite.sh` (rclone both patterns); shared folder with SLearn; documented in README + [DEPLOY-DIGITALOCEAN.md §9.1](./DEPLOY-DIGITALOCEAN.md) |
 | P2-BAK-02 | Schedule & retention | **Done:** daily cron example → `backup-offsite.sh`; prune local copies older than 7 days (`BACKUP_RETAIN_DAYS`) — [DEPLOY §9.1](./DEPLOY-DIGITALOCEAN.md) |
 | P2-BAK-03 | Off-VPS copy | **Done:** object storage via rclone (`RCLONE_REMOTE=…`) |
 | P2-BAK-04 | Restore tested | **Done:** restore path via offsite + local `.sql.gz` |

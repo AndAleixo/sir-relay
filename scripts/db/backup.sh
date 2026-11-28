@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pg_dump → backups/{sirrelay,umami}-YYYYMMDD-HHMM.sql.gz — docs/REQUIREMENTS.md §6.5.1
+# pg_dump → ~/sir-backups/sirrelay/{sirrelay,umami}-YYYYMMDD-HHMM.sql.gz
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -10,7 +10,7 @@ source "$ROOT/scripts/env/_common.sh"
 require_docker
 use_running_compose
 
-BACKUP_DIR="${BACKUP_DIR:-backups}"
+BACKUP_DIR="${BACKUP_DIR:-$(default_backup_dir sirrelay)}"
 RETAIN_DAYS="${BACKUP_RETAIN_DAYS:-7}"
 mkdir -p "$BACKUP_DIR"
 
@@ -30,10 +30,7 @@ dump_db() {
 
 dump_db sirrelay
 
-# Same check as ensure_umami_database — no `psql | grep -q` under pipefail.
-umami_exists="$("${COMPOSE[@]}" exec -T postgres \
-  psql -U sirrelay -d postgres -Atc "SELECT 1 FROM pg_database WHERE datname = 'umami'" || true)"
-if [[ "$umami_exists" == "1" ]]; then
+if "${COMPOSE[@]}" exec -T postgres psql -U sirrelay -d umami -c 'SELECT 1' >/dev/null 2>&1; then
   dump_db umami
 else
   echo "→ skip umami (database not present)"

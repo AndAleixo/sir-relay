@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Restore from backups/{sirrelay,umami}-*.sql.gz — §6.5.1
+# Restore from ~/sir-backups/sirrelay/{sirrelay,umami}-*.sql.gz
 set -euo pipefail
 
 if [[ $# -ne 1 ]]; then
-  echo "usage: $0 backups/sirrelay-YYYYMMDD-HHMM.sql.gz" >&2
-  echo "       $0 backups/umami-YYYYMMDD-HHMM.sql.gz" >&2
+  echo "usage: $0 ~/sir-backups/sirrelay/sirrelay-YYYYMMDD-HHMM.sql.gz" >&2
+  echo "       $0 ~/sir-backups/sirrelay/umami-YYYYMMDD-HHMM.sql.gz" >&2
   exit 1
 fi
 

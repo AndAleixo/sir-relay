@@ -212,9 +212,9 @@ curl -s "${APP_URL}/api/v1/health"
 |--------|---------|
 | Actualizar app | `git pull && bash scripts/env/prod-vps.sh` (como `deploy`) |
 | Logs | `docker compose -f docker-compose.yml -f docker-compose.edge.yml logs -f app` · edge: `cd ~/sir-edge && docker compose logs -f caddy` |
-| Backup DB | `bash scripts/db/backup.sh` |
+| Backup DB | `bash scripts/db/backup.sh` → `~/sir-backups/sirrelay/` |
 | Backup + offsite | `bash scripts/db/backup-offsite.sh` — §9.1 |
-| Restore DB | `bash scripts/db/restore.sh backups/sirrelay-….sql.gz` (ou `umami-….sql.gz`) |
+| Restore DB | `bash scripts/db/restore.sh ~/sir-backups/sirrelay/sirrelay-….sql.gz` (ou `umami-….sql.gz`) |
 | Reiniciar | `docker compose restart` |
 
 ### Updates mensais (P2-OPS-09)
@@ -247,23 +247,26 @@ Corre **no droplet** como **`deploy`**. Não depende da tua laptop estar ligada.
 3. Segue o wizard do rclone (VPS headless → autoriza noutro browser e cola o token)
 4. Cria uma pasta remota só para backups (nome à tua escolha)
 
+Dumps locais partilhados com o SLearn em `~/sir-backups/` (`sirrelay/` · `slearn/`).
+
 **Teste:**
 
 ```bash
 cd ~/sir-relay
-RCLONE_REMOTE=offsite:your-backup-folder bash scripts/db/backup-offsite.sh
-rclone ls offsite:your-backup-folder
-# backup: produz sirrelay-*.sql.gz + umami-*.sql.gz (se a DB umami existir)
-# restore: bash scripts/db/restore.sh backups/sirrelay-YYYYMMDD-HHMM.sql.gz
+RCLONE_REMOTE=offsite:sir-backups bash scripts/db/backup-offsite.sh
+rclone ls offsite:sir-backups/sirrelay
+# backup: ~/sir-backups/sirrelay/{sirrelay,umami}-*.sql.gz
+# restore: bash scripts/db/restore.sh ~/sir-backups/sirrelay/sirrelay-YYYYMMDD-HHMM.sql.gz
 ```
 
-**Cron (exemplo — ajusta path e horário):**
+**Cron (exemplo — ambos os produtos):**
 
 ```
-0 5 * * * cd ~/sir-relay && RCLONE_REMOTE=offsite:your-backup-folder bash scripts/db/backup-offsite.sh >>~/sir-relay/backups/cron.log 2>&1
+0 5 * * * cd ~/sir-relay && RCLONE_REMOTE=offsite:sir-backups bash scripts/db/backup-offsite.sh >>~/sir-backups/cron.log 2>&1
+5 5 * * * cd ~/sir-learn && RCLONE_REMOTE=offsite:sir-backups bash scripts/db/backup-offsite.sh >>~/sir-backups/cron.log 2>&1
 ```
 
-Retenção local 7 dias (`BACKUP_RETAIN_DAYS`); offsite inclui `sirrelay-*.sql.gz` e `umami-*.sql.gz`. Limpa o remoto periodicamente (ex. `rclone delete … --min-age 30d`).
+Retenção local 7 dias (`BACKUP_RETAIN_DAYS`); offsite copia para `offsite:sir-backups/{sirrelay,slearn}/`. Limpa o remoto periodicamente (ex. `rclone delete … --min-age 30d`).
 
 ---
 

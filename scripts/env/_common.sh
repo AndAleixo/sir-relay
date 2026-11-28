@@ -8,10 +8,14 @@ cd "$ROOT"
 
 COMPOSE=(docker compose)
 COMPOSE_LOCAL=(docker compose -f docker-compose.yml -f docker-compose.local.yml)
+COMPOSE_EDGE=(docker compose -f docker-compose.yml -f docker-compose.edge.yml)
 
-# Prefer prod-local compose when that postgres is running.
+# Prefer whichever postgres stack is already up (edge on VPS, local for prod-local).
 use_running_compose() {
-  if [[ -f docker-compose.local.yml ]] \
+  if [[ -f docker-compose.edge.yml ]] \
+    && docker compose -f docker-compose.yml -f docker-compose.edge.yml ps -q postgres 2>/dev/null | grep -q .; then
+    COMPOSE=( "${COMPOSE_EDGE[@]}" )
+  elif [[ -f docker-compose.local.yml ]] \
     && docker compose -f docker-compose.yml -f docker-compose.local.yml ps -q postgres 2>/dev/null | grep -q .; then
     COMPOSE=( "${COMPOSE_LOCAL[@]}" )
   fi
@@ -56,6 +60,12 @@ require_docker() {
     echo "error: docker not found" >&2
     exit 1
   fi
+}
+
+# Shared VPS dump root: ~/sir-backups/<product>/ (sibling of ~/sir-relay, ~/sir-learn).
+default_backup_dir() {
+  local product=${1:?product}
+  printf '%s' "${HOME}/sir-backups/${product}"
 }
 
 wait_postgres_compose() {

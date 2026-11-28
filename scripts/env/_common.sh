@@ -76,21 +76,17 @@ wait_postgres_compose() {
 }
 
 # Extra DB for Umami on the same Postgres (idempotent). Pass compose argv, e.g. ensure_umami_database "${COMPOSE[@]}".
-# Avoid `psql | grep -q` under pipefail: grep exits early → SIGPIPE → false negative → CREATE fails.
+# CREATE via \gexec only when missing — no stdout parsing (compose/psql capture is flaky under pipefail).
 ensure_umami_database() {
   local -a cmd=( "$@" )
   if [[ ${#cmd[@]} -eq 0 ]]; then
     cmd=( "${COMPOSE[@]}" )
   fi
-  local exists
-  exists="$("${cmd[@]}" exec -T postgres \
-    psql -U sirrelay -d postgres -Atc "SELECT 1 FROM pg_database WHERE datname = 'umami'" || true)"
-  if [[ "$exists" == "1" ]]; then
-    return 0
-  fi
-  echo "→ create database umami"
+  echo "→ ensure database umami"
   "${cmd[@]}" exec -T postgres \
-    psql -U sirrelay -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE umami OWNER sirrelay;"
+    psql -U sirrelay -d postgres -v ON_ERROR_STOP=1 -q \
+    -c "SELECT format('CREATE DATABASE %I OWNER %I', 'umami', 'sirrelay') WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'umami')" \
+    -c '\gexec'
 }
 
 prisma_migrate_deploy_docker() {

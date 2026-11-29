@@ -8,7 +8,6 @@ import { UserAvatar } from "@/components/profile/user-avatar";
 import { cn } from "@/lib/cn";
 import { isNavItemActive } from "@/lib/navigation";
 import { GroupName, GroupSwitcher } from "./group-switcher";
-import { LocaleSwitcher } from "./locale-switcher";
 import {
   SidebarNavIcon,
   type SidebarNavIconName,
@@ -78,7 +77,6 @@ export function MobileTopBar({
           )}
         </div>
         <div className={shellStyles.mobileHeaderEnd}>
-          <LocaleSwitcher locale={locale} compact />
           <Link
             href={accountHref}
             className={shellStyles.mobileUserLink}

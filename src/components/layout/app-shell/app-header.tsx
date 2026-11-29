@@ -3,7 +3,6 @@
 import type { GroupInvitation, User, UserGroup } from "@/domain/types";
 import type { AppShellDemo } from "./app-shell";
 import { GroupName, GroupSwitcher } from "./group-switcher";
-import { LocaleSwitcher } from "./locale-switcher";
 import { UserMenu } from "./user-menu";
 import { shellStyles } from "./app-shell.styles";
 
@@ -41,7 +40,6 @@ export function AppHeader({
         )}
       </div>
       <div className={shellStyles.headerActions}>
-        <LocaleSwitcher locale={locale} />
         <UserMenu
           locale={locale}
           user={user}

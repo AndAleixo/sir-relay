@@ -534,6 +534,7 @@
     "forbidden": "No tienes permiso para hacer eso.",
     "notMember": "No eres miembro de ese grupo.",
     "actionFailed": "Algo salió mal. Inténtalo de nuevo.",
+    "invalidPassword": "La contraseña es incorrecta.",
     "templates": {
       "fieldLabel": "Plantilla",
       "personal": {

@@ -549,12 +549,16 @@ export class ApiAuthService implements AuthService {
     await sendMail({ to: normalized, subject: mail.subject, text: mail.text });
   }
 
-  async deleteAccount(userId: string, password: string): Promise<void> {
+  async assertPassword(userId: string, password: string): Promise<void> {
     const row = await loadDbUser(userId);
     if (!row?.active || !row.passwordHash) throw new Error("Invalid password");
     if (!(await verifyPassword(password, row.passwordHash))) {
       throw new Error("Invalid password");
     }
+  }
+
+  async deleteAccount(userId: string, password: string): Promise<void> {
+    await this.assertPassword(userId, password);
 
     const memberships = await prisma.groupMembership.findMany({
       where: { userId },

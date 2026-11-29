@@ -7,6 +7,7 @@ import type { GroupFormState } from "@/app/actions/groups";
 import { deleteGroupForm, leaveGroupForm } from "@/app/actions/groups";
 import { Banner } from "@/components/ui/banner";
 import { Button, buttonCompact } from "@/components/ui/button";
+import { Input, Label } from "@/components/ui/input";
 
 const emptyFormState: GroupFormState = { error: null };
 
@@ -14,6 +15,7 @@ const errorKeys = {
   forbidden: "forbidden",
   not_member: "notMember",
   action_failed: "actionFailed",
+  invalid_password: "invalidPassword",
 } as const;
 
 function formErrorMessage(
@@ -65,7 +67,7 @@ export function GroupDangerSettings({
         </p>
         <form
           action={leaveAction}
-          className="mt-2"
+          className="mt-2 space-y-2"
           onSubmit={(event) => {
             if (!window.confirm(t("groups.leaveConfirm", { group: group.name }))) {
               event.preventDefault();
@@ -73,6 +75,16 @@ export function GroupDangerSettings({
           }}
         >
           <input type="hidden" name="groupId" value={group.id} />
+          <div>
+            <Label htmlFor="leavePassword">{t("auth.currentPassword")}</Label>
+            <Input
+              id="leavePassword"
+              name="password"
+              type="password"
+              required
+              autoComplete="current-password"
+            />
+          </div>
           <Button type="submit" variant="secondary" className={buttonCompact}>
             {t("groups.leave")}
           </Button>
@@ -87,7 +99,7 @@ export function GroupDangerSettings({
           </p>
           <form
             action={deleteAction}
-            className="mt-2"
+            className="mt-2 space-y-2"
             onSubmit={(event) => {
               if (!window.confirm(t("groups.deleteConfirm", { group: group.name }))) {
                 event.preventDefault();
@@ -95,6 +107,16 @@ export function GroupDangerSettings({
             }}
           >
             <input type="hidden" name="groupId" value={group.id} />
+            <div>
+              <Label htmlFor="deleteGroupPassword">{t("auth.currentPassword")}</Label>
+              <Input
+                id="deleteGroupPassword"
+                name="password"
+                type="password"
+                required
+                autoComplete="current-password"
+              />
+            </div>
             <Button type="submit" variant="severity" className={buttonCompact}>
               {t("groups.delete")}
             </Button>

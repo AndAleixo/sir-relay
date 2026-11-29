@@ -534,6 +534,7 @@
     "forbidden": "You don't have permission to do that.",
     "notMember": "You are not a member of that group.",
     "actionFailed": "Something went wrong. Try again.",
+    "invalidPassword": "Password is wrong.",
     "templates": {
       "fieldLabel": "Template",
       "personal": {

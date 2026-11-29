@@ -76,6 +76,8 @@ export interface AuthService {
   resetPasswordWithToken(token: string, password: string): Promise<void>;
   verifyEmailWithToken(token: string, localeOverride?: Locale): Promise<Session>;
   resendVerificationEmail(email: string, locale?: Locale): Promise<void>;
+  /** Throws "Invalid password" when the password does not match. */
+  assertPassword(userId: string, password: string): Promise<void>;
   /** Hard-delete account after password check; leaves all groups first. */
   deleteAccount(userId: string, password: string): Promise<void>;
 }

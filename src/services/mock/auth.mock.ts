@@ -386,10 +386,13 @@ export class MockAuthService implements AuthService {
     /* no-op */
   }
 
-  async deleteAccount(userId: string, password: string): Promise<void> {
+  async assertPassword(userId: string, password: string): Promise<void> {
     const user = findMockUserById(userId);
-    if (!user?.active) throw new Error("Invalid password");
-    if (!password) throw new Error("Invalid password");
+    if (!user?.active || !password) throw new Error("Invalid password");
+  }
+
+  async deleteAccount(userId: string, password: string): Promise<void> {
+    await this.assertPassword(userId, password);
 
     const groups = await mockGroupService.listForUser(userId);
     for (const group of groups) {

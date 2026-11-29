@@ -138,6 +138,20 @@ function groupActionError(error: unknown): GroupFormState {
   return { error: "action_failed" };
 }
 
+async function requireGroupPassword(
+  userId: string,
+  formData: FormData,
+): Promise<GroupFormState | null> {
+  const password = String(formData.get("password") ?? "");
+  if (!password) return { error: "invalid_password" };
+  try {
+    await getServices().auth.assertPassword(userId, password);
+  } catch {
+    return { error: "invalid_password" };
+  }
+  return null;
+}
+
 export async function leaveGroupForm(
   locale: string,
   _prev: GroupFormState | undefined,
@@ -147,6 +161,9 @@ export async function leaveGroupForm(
   if (!groupId) return { error: "action_failed" };
 
   const session = await requireSession(locale);
+  const badPassword = await requireGroupPassword(session.user.id, formData);
+  if (badPassword) return badPassword;
+
   const { groups } = getServices();
   if (!(await groups.isMember(session.user.id, groupId))) {
     return { error: "not_member" };
@@ -170,6 +187,9 @@ export async function deleteGroupForm(
   if (!groupId) return { error: "action_failed" };
 
   const session = await requireSession(locale);
+  const badPassword = await requireGroupPassword(session.user.id, formData);
+  if (badPassword) return badPassword;
+
   const { groups } = getServices();
   const memberships = await groups.listForUser(session.user.id);
   const target = memberships.find((group) => group.id === groupId);

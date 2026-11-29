@@ -20,7 +20,6 @@ function task(partial: Partial<Task> & Pick<Task, "id" | "updatedAt">): Task {
     status: "todo",
     difficulty: null,
     dueDate: null,
-    telegramNotifyFailed: false,
     sortOrder: 0,
     projectId: null,
     projectAcronym: null,

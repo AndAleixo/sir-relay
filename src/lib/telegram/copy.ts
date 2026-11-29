@@ -16,15 +16,15 @@ function truncateDescription(description: string): string {
 export function welcomeLinked(name: string, locale: DbLocale, operator: boolean): string {
   if (operator) {
     return pick(locale, {
-      en: `Welcome to SRelay, ${name}!\nYour Telegram is linked — you'll receive assigned tasks here one at a time, plus operator alerts.\nWhen a task arrives, reply to THAT message (not a new chat line) with done or in progress.`,
-      es: `Bienvenido a SRelay, ${name}.\nTelegram vinculado — recibirás tareas asignadas de una en una, más alertas de operador.\nCuando llegue una tarea, responde a ESE mensaje (no una línea nueva) con listo o en progreso.`,
-      pt: `Bem-vindo ao SRelay, ${name}!\nTelegram vinculado — você receberá tarefas atribuídas uma de cada vez, e também alertas de operador.\nQuando chegar uma tarefa, responda a ESSA mensagem (não uma linha nova) com feito ou em progresso.`,
+      en: `Welcome to SRelay, ${name}!\nYour Telegram is linked — you'll receive group notifications here.`,
+      es: `Bienvenido a SRelay, ${name}.\nTelegram vinculado — recibirás notificaciones del grupo aquí.`,
+      pt: `Bem-vindo ao SRelay, ${name}!\nTelegram vinculado — você receberá notificações do grupo por aqui.`,
     });
   }
   return pick(locale, {
-    en: `Welcome to SRelay, ${name}!\nYou'll receive tasks here one at a time.\nWhen a task arrives, reply to THAT message (not a new chat line) with done or in progress.`,
-    es: `Bienvenido a SRelay, ${name}.\nRecibirás tareas aquí de una en una.\nCuando llegue una tarea, responde a ESE mensaje (no una línea nueva) con listo o en progreso.`,
-    pt: `Bem-vindo ao SRelay, ${name}!\nVocê receberá tarefas aqui uma de cada vez.\nQuando chegar uma tarefa, responda a ESSA mensagem (não uma linha nova) com feito ou em progresso.`,
+    en: `Welcome to SRelay, ${name}!\nYou'll receive notifications about your own tasks here.`,
+    es: `Bienvenido a SRelay, ${name}.\nRecibirás aquí notificaciones sobre tus propias tareas.`,
+    pt: `Bem-vindo ao SRelay, ${name}!\nVocê receberá aqui notificações sobre suas próprias tarefas.`,
   });
 }
 
@@ -103,11 +103,6 @@ export function taskNotify(
         }[input.difficulty],
       })
     : null;
-  const replyHint = pick(locale, {
-    en: "Reply to THIS message with: done · in progress (or hecho / feito / working).",
-    es: "Responde a ESTE mensaje con: listo · en progreso (o done / feito / working).",
-    pt: "Responda a ESTA mensagem com: feito · em progresso (ou done / listo / working).",
-  });
   const openLine = pick(locale, {
     en: `Open: ${input.taskUrl}`,
     es: `Abrir: ${input.taskUrl}`,
@@ -118,25 +113,8 @@ export function taskNotify(
   if (desc) parts.push(desc);
   if (dueLine) parts.push(dueLine);
   if (difficultyLine) parts.push(difficultyLine);
-  parts.push(openLine, "", replyHint);
+  parts.push(openLine);
   return parts.join("\n");
-}
-
-/** Linked user sent text without a valid reply to a task notification. */
-export function replyToTaskHint(locale: DbLocale): string {
-  return pick(locale, {
-    en: "To update a task, reply to the task message (tap and hold → Reply) with done or in progress.",
-    es: "Para actualizar una tarea, responde al mensaje de la tarea (mantener pulsado → Responder) con listo o en progreso.",
-    pt: "Para atualizar uma tarefa, responda à mensagem da tarefa (manter pressionado → Responder) com feito ou em progresso.",
-  });
-}
-
-export function queueEmpty(locale: DbLocale): string {
-  return pick(locale, {
-    en: "All caught up — no more tasks.",
-    es: "Estás al día — no hay más tareas.",
-    pt: "Tudo em dia — não há mais tarefas.",
-  });
 }
 
 export function operatorAlertDone(
@@ -169,17 +147,3 @@ export function operatorAlertDue(
   });
 }
 
-export function statusAck(locale: DbLocale, status: "doing" | "done"): string {
-  if (status === "done") {
-    return pick(locale, {
-      en: "Marked as done.",
-      es: "Marcada como hecha.",
-      pt: "Marcada como concluída.",
-    });
-  }
-  return pick(locale, {
-    en: "Marked as in progress.",
-    es: "Marcada como en progreso.",
-    pt: "Marcada como em progresso.",
-  });
-}

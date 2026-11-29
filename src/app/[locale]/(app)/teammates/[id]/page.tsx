@@ -89,15 +89,10 @@ export default async function TeammateDetailPage({
         title={label}
         action={
           <MemberStatusIcons
-            telegramStatus={member.telegramStatus}
             inactiveLabel={memberInactiveLabel(member, {
               invited: t("teammate.invited"),
               inactive: t("teammate.inactive"),
             })}
-            labels={{
-              linked: t("teammate.linked"),
-              pending: t("teammate.pending"),
-            }}
           />
         }
       />

@@ -1,25 +1,15 @@
-/**
- * ponytail: keyword parse self-check — fails if relay status keywords drift from REQUIREMENTS P1-TG-04.
- */
-import { parseStatusKeyword } from "../src/lib/telegram/relay";
+import assert from "node:assert/strict";
+import { taskNotify } from "../src/lib/telegram/copy";
 
-const cases: Array<[string, "done" | "doing" | null]> = [
-  ["done", "done"],
-  ["FEITO", "done"],
-  ["concluída", "done"],
-  ["listo", "done"],
-  ["in progress", "doing"],
-  ["em progresso", "doing"],
-  ["working", "doing"],
-  ["hello", null],
-];
+const text = taskNotify("en", {
+  title: "Task",
+  description: "Short description",
+  dueDate: null,
+  difficulty: null,
+  groupName: "Ops",
+  taskUrl: "https://example.com/en-gb/tasks/t1",
+});
 
-for (const [input, expected] of cases) {
-  const got = parseStatusKeyword(input);
-  if (got !== expected) {
-    console.error(`fail: parseStatusKeyword(${JSON.stringify(input)}) = ${got}, want ${expected}`);
-    process.exit(1);
-  }
-}
+assert.equal(text.includes("Reply to THIS message"), false);
 
-console.log("telegram keyword checks ok");
+console.log("telegram notify checks ok");

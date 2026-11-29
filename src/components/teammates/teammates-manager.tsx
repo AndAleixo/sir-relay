@@ -11,7 +11,6 @@ import { ToneBadge } from "@/components/ui/badge";
 import { Banner } from "@/components/ui/banner";
 import { Button, buttonCompact } from "@/components/ui/button";
 import { AccountInactiveIcon } from "@/components/ui/account-inactive-icon";
-import { TelegramStatusIcon } from "@/components/ui/telegram-status-icon";
 import { memberInactiveLabel } from "@/components/ui/member-status-icons";
 import type { GroupInvitation, User } from "@/domain/types";
 import { cn } from "@/lib/cn";
@@ -110,9 +109,6 @@ export function TeammatesManager({
               <th className={cn(teamListStyles.th, teamListStyles.iconTh)}>
                 {t("teammate.accountColumn")}
               </th>
-              <th className={cn(teamListStyles.th, teamListStyles.iconTh)}>
-                {t("teammate.telegramColumn")}
-              </th>
             </tr>
           </thead>
           <tbody>
@@ -148,18 +144,6 @@ export function TeammatesManager({
                   <td className={cn(teamListStyles.td, teamListStyles.iconTd)}>
                     {inactiveLabel ? (
                       <AccountInactiveIcon label={inactiveLabel} />
-                    ) : null}
-                  </td>
-                  <td className={cn(teamListStyles.td, teamListStyles.iconTd)}>
-                    {user.telegramStatus ? (
-                      <TelegramStatusIcon
-                        status={user.telegramStatus}
-                        label={
-                          user.telegramStatus === "linked"
-                            ? t("teammate.linked")
-                            : t("teammate.pending")
-                        }
-                      />
                     ) : null}
                   </td>
                 </tr>

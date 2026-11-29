@@ -102,7 +102,6 @@ export function toTask(
     status: toTaskStatus(row.status),
     difficulty: toTaskDifficulty(row.difficulty),
     dueDate: row.dueDate ? row.dueDate.toISOString().slice(0, 10) : null,
-    telegramNotifyFailed: row.telegramNotifyFailed,
     sortOrder: row.sortOrder,
     projectId: row.projectId,
     projectAcronym: row.project?.acronym ?? null,

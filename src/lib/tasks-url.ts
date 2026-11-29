@@ -95,7 +95,6 @@ export function taskDetailHref(
   locale: string,
   taskId: string,
   opts: TasksHrefOpts & {
-    renotify?: boolean;
     error?: string;
   },
 ): string {
@@ -103,7 +102,6 @@ export function taskDetailHref(
   params.set("scope", opts.scope);
   params.set("view", opts.view);
   setProjectParam(params, opts.project);
-  if (opts.renotify) params.set("renotify", "1");
   if (opts.error) params.set("error", opts.error);
   return `/${locale}/tasks/${taskId}?${params.toString()}`;
 }

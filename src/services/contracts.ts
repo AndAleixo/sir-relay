@@ -139,7 +139,6 @@ export interface TaskService {
     ctx: { session: Session },
   ): Promise<Task>;
   deleteTask(id: string, ctx: { session: Session }): Promise<void>;
-  renotifyTask(id: string, ctx: { session: Session }): Promise<Task>;
   /**
    * Clone task: same title/description/due/difficulty/assignee/status, inserted
    * immediately below the source in that assignee+status queue.

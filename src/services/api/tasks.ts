@@ -5,12 +5,7 @@ import { assertCanCreateTask, assertCanMutateTask } from "@/lib/authz";
 import { groupMemberLabel } from "@/lib/group-member-label";
 import { prisma } from "@/lib/prisma";
 import { insertIdAfter, sortByQueueOrder } from "@/lib/task-queue";
-import {
-  dispatchAfterDone,
-  notifyTaskIfEligible,
-  renotifyTaskTelegram,
-  syncAssigneeTelegramHead,
-} from "@/lib/telegram/relay";
+import { notifyTeammateTask } from "@/lib/telegram/notify";
 import { toTask } from "@/services/api/mappers";
 import { resolveOpenProjectId } from "@/services/api/projects";
 import { resolveStoredProjectId, nextTaskCategoryId, ACCEPTED_PROJECT } from "@/lib/project";
@@ -138,7 +133,7 @@ export class ApiTaskService implements TaskService {
       },
     });
 
-    await notifyTaskIfEligible(id);
+    await notifyTeammateTask(id);
     const refreshed = await prisma.task.findUniqueOrThrow({
       where: { id },
       include: PROJECT_INCLUDE,
@@ -175,12 +170,6 @@ export class ApiTaskService implements TaskService {
       include: PROJECT_INCLUDE,
     });
 
-    if (existing.status !== "done" && status === "done") {
-      await dispatchAfterDone(row.groupId, row.assigneeId);
-    } else if (status !== "done") {
-      await syncAssigneeTelegramHead(row.groupId, row.assigneeId);
-    }
-
     void writeAuditFromSession(ctx.session, "task_status", {
       taskId: id,
       title: existing.title,
@@ -213,18 +202,11 @@ export class ApiTaskService implements TaskService {
       data: {
         assigneeId,
         sortOrder,
-        telegramMessageId: null,
-        telegramChatId: null,
-        telegramNotifiedAt: null,
-        telegramNotifyFailed: false,
       },
     });
 
     if (row.status !== "done") {
-      await notifyTaskIfEligible(id);
-      if (existing.assigneeId !== assigneeId) {
-        await syncAssigneeTelegramHead(groupId, existing.assigneeId);
-      }
+      await notifyTeammateTask(id);
     }
 
     const refreshed = await prisma.task.findUniqueOrThrow({
@@ -315,42 +297,11 @@ export class ApiTaskService implements TaskService {
     const existing = await loadTask(id, ctx.session);
     if (!existing) throw new Error("Not found");
     assertCanMutateTask(ctx.session, existing);
-    const groupId = requireGroupId(ctx.session);
     await prisma.task.delete({ where: { id } });
-    if (existing.status !== "done") {
-      await syncAssigneeTelegramHead(groupId, existing.assigneeId);
-    }
     void writeAuditFromSession(ctx.session, "task_delete", {
       taskId: id,
       title: existing.title,
     });
-  }
-
-  async renotifyTask(id: string, ctx: { session: Session }): Promise<Task> {
-    if (ctx.session.user.role !== "operator") throw new Error("Forbidden");
-    const existing = await loadTask(id, ctx.session);
-    if (!existing) throw new Error("Not found");
-
-    const groupId = requireGroupId(ctx.session);
-    const membership = await prisma.groupMembership.findUnique({
-      where: {
-        groupId_userId: { groupId, userId: existing.assigneeId },
-      },
-    });
-    if (!membership) {
-      throw new Error("Assignee not in group");
-    }
-
-    await renotifyTaskTelegram(id);
-    const refreshed = await prisma.task.findUniqueOrThrow({
-      where: { id },
-      include: PROJECT_INCLUDE,
-    });
-    void writeAuditFromSession(ctx.session, "task_renotify", {
-      taskId: id,
-      title: existing.title,
-    });
-    return toTask(refreshed, existing.assigneeName);
   }
 
   async cloneTask(sourceId: string, ctx: { session: Session }): Promise<Task[]> {
@@ -432,11 +383,7 @@ export class ApiTaskService implements TaskService {
       ),
     );
 
-    if (existing.status === "todo") {
-      await notifyTaskIfEligible(id);
-    } else if (existing.status !== "done") {
-      await syncAssigneeTelegramHead(groupId, existing.assigneeId);
-    }
+    if (existing.status !== "done") await notifyTeammateTask(id);
 
     void writeAuditFromSession(ctx.session, "task_create", {
       taskId: id,
@@ -485,14 +432,6 @@ export class ApiTaskService implements TaskService {
       data: {
         assigneeId,
         status: "todo",
-        ...(previousAssigneeId !== assigneeId
-          ? {
-              telegramMessageId: null,
-              telegramChatId: null,
-              telegramNotifiedAt: null,
-              telegramNotifyFailed: false,
-            }
-          : {}),
       },
     });
 
@@ -526,10 +465,7 @@ export class ApiTaskService implements TaskService {
       ),
     );
 
-    await syncAssigneeTelegramHead(groupId, assigneeId);
-    if (previousAssigneeId !== assigneeId) {
-      await syncAssigneeTelegramHead(groupId, previousAssigneeId);
-    }
+    if (previousAssigneeId !== assigneeId) await notifyTeammateTask(taskId);
 
     void writeAuditFromSession(ctx.session, "task_queue", {
       taskId,

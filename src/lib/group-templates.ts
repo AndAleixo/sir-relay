@@ -233,7 +233,6 @@ export function buildMockSeedTasks(
       status: "todo",
       difficulty: null,
       dueDate: null,
-      telegramNotifyFailed: false,
       sortOrder: index,
       projectId,
       projectAcronym: meta?.acronym ?? null,

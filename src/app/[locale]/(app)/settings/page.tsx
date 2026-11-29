@@ -44,20 +44,6 @@ export default async function SettingsPage({
   return (
     <>
       <div className="grid max-w-3xl gap-3 md:max-w-4xl md:grid-cols-2 md:gap-4">
-        {session.user.telegramStatus === "pending" ? (
-          <Banner variant="warning" className="md:col-span-2">
-            {t(
-              isOperator ? "settings.linkTelegramOperator" : "settings.linkTelegramTeammate",
-            )}{" "}
-            <Link
-              href={`/${locale}/profile`}
-              className="font-medium underline underline-offset-2"
-            >
-              {t("common.account")}
-            </Link>
-          </Banner>
-        ) : null}
-
         {activeGroup ? (
           <Card className="min-w-0">
             <CardHeader>

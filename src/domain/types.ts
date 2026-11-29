@@ -103,7 +103,6 @@ export interface Task {
   /** Optional effort label — null when unset. */
   difficulty: TaskDifficulty | null;
   dueDate: string | null;
-  telegramNotifyFailed: boolean;
   /** Lower = higher priority in the assignee To do queue. */
   sortOrder: number;
   /** Group project tag — null if untagged. */

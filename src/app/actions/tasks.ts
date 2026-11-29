@@ -739,36 +739,3 @@ export async function deleteTaskAction(
   );
 }
 
-export async function renotifyTaskAction(
-  locale: string,
-  taskId: string,
-  formData: FormData,
-) {
-  const returnOpts = returnHrefOpts(formData);
-  const session = await requireOperatorSession(locale);
-  const { tasks, teammates } = getServices();
-
-  const task = await tasks.getTask(taskId, { session });
-  if (!task) {
-    redirect(
-      tasksListHrefFromReturn(
-        locale,
-        session.user.role,
-        returnOpts.scope,
-        returnOpts.view,
-        { error: "not_found" },
-        returnOpts.project ?? undefined,
-      ),
-    );
-  }
-  const assignee = await teammates.getOrganizationUser(task.assigneeId, {
-    session,
-  });
-  if (!assignee) {
-    redirect(taskDetailHref(locale, taskId, { ...returnOpts, error: "failed" }));
-  }
-
-  await tasks.renotifyTask(taskId, { session });
-  revalidatePath(`/${locale}/tasks/${taskId}`);
-  redirect(taskDetailHref(locale, taskId, { ...returnOpts, renotify: true }));
-}

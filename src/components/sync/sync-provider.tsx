@@ -374,7 +374,6 @@ export function SyncProvider({ children }: SyncProviderProps) {
         status: "todo",
         difficulty: null,
         dueDate: null,
-        telegramNotifyFailed: false,
         sortOrder: Number.MAX_SAFE_INTEGER,
         projectId: input.projectId ?? null,
         projectAcronym: input.projectAcronym ?? null,

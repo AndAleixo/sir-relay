@@ -119,7 +119,6 @@ export class MockTaskService implements TaskService {
       status: "todo",
       dueDate: input.dueDate ?? null,
       difficulty: input.difficulty ?? null,
-      telegramNotifyFailed: false,
       sortOrder,
       ...project,
       categoryId,
@@ -260,27 +259,6 @@ export class MockTaskService implements TaskService {
     this.tasks = this.tasks.filter((t) => t.id !== id);
   }
 
-  async renotifyTask(id: string, ctx: { session: Session }): Promise<Task> {
-    if (ctx.session.user.role !== "operator") {
-      throw new Error("Forbidden");
-    }
-    const task = await this.getTask(id, ctx);
-    if (!task) throw new Error("Task not found");
-
-    const groupId = ctx.session.activeGroupId;
-    if (!groupId || !getMembershipRole(groupId, task.assigneeId)) {
-      throw new Error("Assignee not in group");
-    }
-
-    const updated = {
-      ...task,
-      telegramNotifyFailed: false,
-      updatedAt: new Date().toISOString(),
-    };
-    this.tasks = this.tasks.map((t) => (t.id === id ? updated : t));
-    return updated;
-  }
-
   async cloneTask(sourceId: string, ctx: { session: Session }): Promise<Task[]> {
     const existing = await this.getTask(sourceId, ctx);
     if (!existing) throw new Error("Not found");
@@ -313,7 +291,6 @@ export class MockTaskService implements TaskService {
       status: existing.status,
       dueDate: existing.dueDate,
       difficulty: existing.difficulty,
-      telegramNotifyFailed: false,
       sortOrder: nextIds.indexOf(id),
       ...cloneTag,
       categoryId,

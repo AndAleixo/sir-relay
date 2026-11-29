@@ -1,42 +1,24 @@
 import type { ReactNode } from "react";
-import type { TelegramLinkStatus } from "@/domain/types";
 import { cn } from "@/lib/cn";
 import { AccountInactiveIcon } from "@/components/ui/account-inactive-icon";
-import { TelegramStatusIcon } from "@/components/ui/telegram-status-icon";
 
 type MemberStatusIconsProps = {
-  telegramStatus?: TelegramLinkStatus | null;
   /** When set, show inactive mark with this accessible label. */
   inactiveLabel?: string | null;
-  labels: {
-    linked: string;
-    pending: string;
-  };
   className?: string;
 };
 
-export function MemberStatusIcons({
-  telegramStatus,
-  inactiveLabel,
-  labels,
-  className,
-}: MemberStatusIconsProps) {
-  if (!inactiveLabel && !telegramStatus) return null;
+export function MemberStatusIcons({ inactiveLabel, className }: MemberStatusIconsProps) {
+  if (!inactiveLabel) return null;
 
   return (
     <span className={cn("inline-flex shrink-0 items-center gap-1.5", className)}>
       {inactiveLabel ? <AccountInactiveIcon label={inactiveLabel} /> : null}
-      {telegramStatus ? (
-        <TelegramStatusIcon
-          status={telegramStatus}
-          label={telegramStatus === "linked" ? labels.linked : labels.pending}
-        />
-      ) : null}
     </span>
   );
 }
 
-/** Name left · inactive mark right. Telegram link status stays on Teammates. */
+/** Name left · inactive mark right. */
 export function MemberNameRow({
   nameNode,
   inactiveLabel,

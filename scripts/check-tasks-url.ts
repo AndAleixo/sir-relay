@@ -29,8 +29,8 @@ assert.equal(
   "/en-gb/tasks?scope=mine&view=list&saved=1",
 );
 assert.equal(
-  taskDetailHref("pt-br", "t1", { scope: "team", view: "board", renotify: true }),
-  "/pt-br/tasks/t1?scope=team&view=board&renotify=1",
+  taskDetailHref("pt-br", "t1", { scope: "team", view: "board" }),
+  "/pt-br/tasks/t1?scope=team&view=board",
 );
 assert.equal(
   tasksListHref("es-es", {
@@ -79,10 +79,6 @@ assert.equal(
 assert.equal(
   stripSuccessFlash("scope=mine&view=list&deleted=1&error=not_found"),
   "?scope=mine&view=list&error=not_found",
-);
-assert.equal(
-  stripSuccessFlash("?scope=team&view=board&renotify=1"),
-  "?scope=team&view=board",
 );
 assert.equal(
   stripSuccessFlash("?passwordChanged=1&nameSaved=1"),

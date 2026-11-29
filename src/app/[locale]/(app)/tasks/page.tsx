@@ -149,7 +149,6 @@ export default async function TasksPage({
           menuClone: t("tasks.menuClone"),
           menuDelete: t("tasks.menuDelete"),
           deleteConfirm: t("tasks.deleteConfirm"),
-          telegramFailed: t("tasks.telegramFailed"),
           addTask: t("tasks.addTask"),
           addDueDate: t("tasks.addDueDate"),
           titlePlaceholder: t("tasks.titlePlaceholder"),

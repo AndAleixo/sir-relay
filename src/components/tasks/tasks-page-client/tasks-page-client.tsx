@@ -234,7 +234,6 @@ export function TasksPageClient({
     menuClone: labels.menuClone,
     menuDelete: labels.menuDelete,
     deleteConfirm: labels.deleteConfirm,
-    telegramFailed: labels.telegramFailed,
     project: labels.project,
     projectNone: labels.projectNone,
     projectScrollLeft: labels.projectScrollLeft,

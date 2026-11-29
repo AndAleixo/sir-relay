@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { renotifyTaskAction } from "@/app/actions/tasks";
 import { requireAppSession } from "@/lib/require-session";
 import { groupMemberLabel } from "@/lib/group-member-label";
 import {
@@ -84,13 +83,6 @@ export default async function TaskDetailPage({
     ? await teammates.listOrganizationUsers({ session })
     : [];
   const me = orgUsers.find((user) => user.id === session.user.id);
-  const assigneeMember = isOperator
-    ? orgUsers.find((user) => user.id === task.assigneeId) ?? null
-    : null;
-  const assigneeTelegramPending =
-    isOperator &&
-    assigneeMember &&
-    assigneeMember.telegramStatus === "pending";
 
   const assigneeOptions = isOperator
     ? [
@@ -124,16 +116,6 @@ export default async function TaskDetailPage({
         title={canEdit ? t("tasks.editTask") : t("tasks.viewTask")}
         action={
           <div className="flex flex-wrap gap-2">
-            {isOperator && assigneeMember ? (
-              <form action={renotifyTaskAction.bind(null, locale, id)}>
-                <input type="hidden" name="returnScope" value={scope} />
-                <input type="hidden" name="returnView" value={view} />
-                <input type="hidden" name="returnProject" value={project ?? ""} />
-                <Button type="submit" variant="secondary">
-                  {t("tasks.renotify")}
-                </Button>
-              </form>
-            ) : null}
             <Link href={listHref}>
               <Button variant="secondary">{t("common.back")}</Button>
             </Link>
@@ -147,18 +129,6 @@ export default async function TaskDetailPage({
         </Banner>
       ) : null}
 
-      {task.telegramNotifyFailed && (
-        <Banner variant="severity" className="mb-4">
-          {t("tasks.telegramFailed")}
-        </Banner>
-      )}
-
-      {assigneeTelegramPending ? (
-        <Banner variant="warning" className="mb-4">
-          {t("tasks.telegramPending")}
-        </Banner>
-      ) : null}
-
       {!canEdit ? (
         <Banner variant="info" className="mb-4">
           {t("tasks.readOnlyHint")}
@@ -169,11 +139,6 @@ export default async function TaskDetailPage({
         <CardBody className="space-y-4">
           {canEdit ? (
             <>
-              {isOperator && assigneeMember ? (
-                <p className="text-xs text-[var(--text-muted)]">
-                  {t("tasks.renotifyHint")}
-                </p>
-              ) : null}
               <EditTaskForm
                 task={task}
                 locale={locale}

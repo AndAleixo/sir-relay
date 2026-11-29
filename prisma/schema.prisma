@@ -52,10 +52,6 @@ enum AuditActorType {
   system
 }
 
-enum TelegramActivitySource {
-  telegram
-}
-
 enum EmailTokenType {
   email_verify
   password_reset
@@ -107,7 +103,6 @@ model User {
   clientApiKeys      ClientApiKey[]
   sentGroupInvitations     GroupInvitation[] @relation("GroupInvitationSender")
   receivedGroupInvitations GroupInvitation[] @relation("GroupInvitationRecipient")
-  telegramActivities       TelegramActivity[]
   auditLogs                AuditLog[]
 
   @@map("users")
@@ -161,7 +156,6 @@ model Group {
   alerts      OperatorAlert[]
   inviteTokens TeammateInviteToken[]
   invitations  GroupInvitation[]
-  telegramActivities TelegramActivity[]
   auditLogs   AuditLog[]
   projects    Project[]
 
@@ -213,10 +207,6 @@ model Task {
   status               TaskStatus      @default(todo)
   difficulty           TaskDifficulty?
   dueDate              DateTime?       @map("due_date") @db.Date
-  telegramMessageId    String?    @map("telegram_message_id")
-  telegramChatId       String?    @map("telegram_chat_id")
-  telegramNotifiedAt   DateTime?  @map("telegram_notified_at")
-  telegramNotifyFailed Boolean    @default(false) @map("telegram_notify_failed")
   sortOrder            Int        @default(0) @map("sort_order")
   projectId            String?    @map("project_id")
   categoryId           String?    @map("category_id")
@@ -228,7 +218,6 @@ model Task {
   creator  User     @relation("TaskCreator", fields: [createdById], references: [id])
   project  Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
   category ProjectCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  telegramActivities TelegramActivity[]
 
   @@index([groupId])
   @@index([assigneeId])
@@ -331,24 +320,6 @@ model OperatorAlert {
 
   @@index([groupId, createdAt(sort: Desc)])
   @@map("operator_alerts")
-}
-
-model TelegramActivity {
-  id        String                  @id @default(cuid())
-  groupId   String                  @map("group_id")
-  taskId    String                  @map("task_id")
-  userId    String                  @map("user_id")
-  body      String
-  source    TelegramActivitySource  @default(telegram)
-  createdAt DateTime                @default(now()) @map("created_at")
-
-  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  task  Task  @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([taskId, createdAt(sort: Desc)])
-  @@index([groupId])
-  @@map("telegram_activity")
 }
 
 model AuditLog {

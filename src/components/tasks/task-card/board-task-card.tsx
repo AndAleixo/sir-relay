@@ -294,12 +294,7 @@ export function BoardTaskCard({
           <p className={taskCardStyles.descriptionPreview}>{descriptionPreview}</p>
         ) : null}
 
-        <div
-          className={cn(
-            taskCardStyles.footer,
-            task.telegramNotifyFailed && "pr-3",
-          )}
-        >
+        <div className={taskCardStyles.footer}>
           <div
             className={cn(
               taskCardStyles.footerSlot,
@@ -382,12 +377,6 @@ export function BoardTaskCard({
         </div>
       </div>
 
-      {task.telegramNotifyFailed && (
-        <span
-          className={taskCardStyles.notifyDotCorner}
-          title={labels.telegramFailed}
-        />
-      )}
     </div>
   );
 }

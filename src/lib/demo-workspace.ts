@@ -71,7 +71,6 @@ function makeTask(title: string, assignee: DemoMember, sortOrder: number): Task 
     status: "todo",
     difficulty: null,
     dueDate: null,
-    telegramNotifyFailed: false,
     sortOrder,
     projectId: null,
     projectAcronym: null,

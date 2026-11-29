@@ -5,7 +5,6 @@
 export const SUCCESS_FLASH_MESSAGES = {
   saved: "tasks.saved",
   deleted: "tasks.deleted",
-  renotify: "tasks.renotifyDone",
   passwordChanged: "auth.passwordChanged",
   nameSaved: "profile.nameSaved",
   renamed: "settings.groupRenamed",

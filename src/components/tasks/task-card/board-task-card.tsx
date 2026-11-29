@@ -7,6 +7,7 @@ import { formatDueDate, isOverdue } from "@/lib/dates";
 import { formatTaskHeading } from "@/lib/project";
 import { setTaskDragData } from "@/lib/task-drag";
 import { Input } from "@/components/ui/input";
+import { Tip } from "@/components/ui/tip";
 import { taskCardStyles } from "./task-card.styles";
 import type { TaskCardLabels } from "./task-card-labels";
 import { StartDoingIcon } from "./start-doing-icon";
@@ -157,33 +158,45 @@ export function BoardTaskCard({
   // One control: start (queue head) XOR done (doing) XOR completed mark — icon only, top-right.
   const statusControl = showCompletedMark ? (
     <span
-      className={cn(taskCardStyles.statusCorner, taskCardStyles.completedMark)}
-      title={labels.completedMark}
+      className={cn(
+        taskCardStyles.statusCorner,
+        taskCardStyles.completedMark,
+        "group relative",
+      )}
       aria-label={labels.completedMark}
     >
       <MarkDoneIcon />
+      <Tip label={labels.completedMark} side="left" />
     </span>
   ) : !readOnly && isQueueHead && onStartDoing ? (
     <button
       type="button"
-      className={cn(taskCardStyles.statusCorner, taskCardStyles.startDoing)}
+      className={cn(
+        taskCardStyles.statusCorner,
+        taskCardStyles.startDoing,
+        "group relative",
+      )}
       aria-label={labels.startDoing}
-      title={labels.startDoing}
       disabled={saving}
       onClick={() => onStartDoing()}
     >
       <StartDoingIcon />
+      <Tip label={labels.startDoing} side="left" />
     </button>
   ) : !readOnly && onMarkDone ? (
     <button
       type="button"
-      className={cn(taskCardStyles.statusCorner, taskCardStyles.markDone)}
+      className={cn(
+        taskCardStyles.statusCorner,
+        taskCardStyles.markDone,
+        "group relative",
+      )}
       aria-label={labels.markDone}
-      title={labels.markDone}
       disabled={saving}
       onClick={() => onMarkDone()}
     >
       <MarkDoneIcon />
+      <Tip label={labels.markDone} side="left" />
     </button>
   ) : null;
 

@@ -1,5 +1,6 @@
 import { regenerateTelegramLinkAction } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
+import { Tip } from "@/components/ui/tip";
 
 function RefreshIcon({ className }: { className?: string }) {
   return (
@@ -32,11 +33,11 @@ export function RegenerateTelegramLinkButton({
         type="submit"
         variant="secondary"
         aria-label={label}
-        title={label}
-        className="shrink-0 px-3"
+        className="group relative shrink-0 px-3"
       >
         <RefreshIcon className="h-4 w-4" />
         <span className="sr-only">{label}</span>
+        <Tip label={label} side="bottom" />
       </Button>
     </form>
   );

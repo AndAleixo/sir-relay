@@ -67,13 +67,22 @@ Do not invent ad-hoc Tailwind greens/roses in task UI — use these tokens from 
 
 **UI variants:** Button / Banner use `variant="severity"` for this red. Settings “danger zone” copy stays as product language only.
 
-### 2.3 Contrast rules
+### 2.3 Tip (hover / focus)
+
+Use the Sir **Tip** for icon-only controls, collapsed nav labels, and shortcut hints — not the browser `title=` tooltip.
+
+- Surface: `--surface-card`, border `--border`, light shadow, `text-xs`
+- Optional `kbd` chip on `--surface-bg` for shortcuts
+- Parent: `group relative`; tip fades in on hover / focus-visible / focus-within
+- Component: `src/components/ui/tip` (same look as SLearn `Tip`)
+
+### 2.4 Contrast rules
 
 - **Yellow buttons:** background `#EAB308` + text `#0A0A0A` (never yellow text on white).
 - **Yellow as text:** only on dark backgrounds (black / dark gray).
 - Avoid large solid yellow areas — use for CTAs, badges, mark.
 
-### 2.4 Color test sheet
+### 2.5 Color test sheet
 
 Visual reference: [`brand/palette.svg`](./palette.svg)  
 CSS variables: [`brand/brand.css`](./brand.css)

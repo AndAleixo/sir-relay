@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { GroupInvitation, User, UserGroup } from "@/domain/types";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { Tip } from "@/components/ui/tip";
 import { cn } from "@/lib/cn";
 import { isNavItemActive } from "@/lib/navigation";
 import { GroupName, GroupSwitcher } from "./group-switcher";
@@ -51,11 +52,7 @@ export function MobileTopBar({
   return (
     <header className={shellStyles.mobileHeader} data-mobile-shell-header>
       <div className={shellStyles.mobileHeaderTop}>
-        <Link
-          href={homeHref}
-          className={shellStyles.mobileLogoLink}
-          title={appName}
-        >
+        <Link href={homeHref} className={shellStyles.mobileLogoLink}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/logo-compact.svg"
@@ -79,10 +76,10 @@ export function MobileTopBar({
         <div className={shellStyles.mobileHeaderEnd}>
           <Link
             href={accountHref}
-            className={shellStyles.mobileUserLink}
-            title={t("common.account")}
+            className={cn(shellStyles.mobileUserLink, "group relative")}
           >
             <UserAvatar userId={user.id} userName={user.name} />
+            <Tip label={t("common.account")} side="bottom" />
           </Link>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Tip } from "@/components/ui/tip";
 import { cn } from "@/lib/cn";
 
 type AiQuotaRingProps = {
@@ -28,14 +29,14 @@ export function AiQuotaRing({
 
   return (
     <span
-      className={cn("inline-flex shrink-0", className)}
-      title={label}
+      className={cn("group relative inline-flex shrink-0", className)}
       aria-label={label}
       role="meter"
       aria-valuemin={0}
       aria-valuemax={safeLimit}
       aria-valuenow={remaining}
     >
+      <Tip label={label} side="top" />
       <svg
         width={size}
         height={size}

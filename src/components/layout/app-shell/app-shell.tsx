@@ -10,6 +10,7 @@ import type {
 } from "@/domain/types";
 import { isNavItemActive } from "@/lib/navigation";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { Tip } from "@/components/ui/tip";
 import { cn } from "@/lib/cn";
 import { AppHeader } from "./app-header";
 import { MobileTopBar } from "./mobile-top-bar";
@@ -127,8 +128,8 @@ export function AppShell({
                     shellStyles.navLink,
                     active && shellStyles.navLinkActive,
                     collapsed && shellStyles.navLinkCollapsed,
+                    collapsed && "group relative",
                   )}
-                  title={collapsed ? item.label : undefined}
                   aria-current={active ? "page" : undefined}
                 >
                   <SidebarNavIcon name={item.icon} />
@@ -140,6 +141,7 @@ export function AppShell({
                   >
                     {item.label}
                   </span>
+                  {collapsed ? <Tip label={item.label} side="right" /> : null}
                 </Link>
               );
             })}
@@ -156,9 +158,10 @@ export function AppShell({
               className={cn(
                 shellStyles.sidebarProfileLink,
                 collapsed && shellStyles.sidebarProfileLinkCollapsed,
+                collapsed && "group relative",
               )}
-              title={t("common.account")}
             >
+              {collapsed ? <Tip label={t("common.account")} side="right" /> : null}
               <UserAvatar userId={user.id} userName={user.name} />
               <div
                 className={cn(

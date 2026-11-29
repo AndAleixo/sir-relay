@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button, buttonCompact } from "@/components/ui/button";
+import { Tip } from "@/components/ui/tip";
 import { cn } from "@/lib/cn";
 
 type CopyLinkButtonProps = {
@@ -76,8 +77,7 @@ export function CopyLinkButton({
       onClick={handleCopy}
       disabled={!text}
       aria-label={actionLabel}
-      title={actionLabel}
-      className={cn("shrink-0", buttonCompact, className)}
+      className={cn("group relative shrink-0", buttonCompact, className)}
     >
       {copied ? (
         <CheckIcon className="h-4 w-4 text-[var(--success)]" />
@@ -85,6 +85,7 @@ export function CopyLinkButton({
         <ClipboardIcon className="h-4 w-4" />
       )}
       <span className={showLabel ? undefined : "sr-only"}>{actionLabel}</span>
+      {!showLabel ? <Tip label={actionLabel} side="bottom" /> : null}
     </Button>
   );
 }

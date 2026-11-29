@@ -1,3 +1,4 @@
+import { Tip } from "@/components/ui/tip";
 import { cn } from "@/lib/cn";
 
 /** Minimal mark for invited / deactivated account. */
@@ -11,10 +12,9 @@ export function AccountInactiveIcon({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center text-[var(--text-muted)]",
+        "group relative inline-flex shrink-0 items-center justify-center text-[var(--text-muted)]",
         className,
       )}
-      title={label}
       aria-label={label}
       role="img"
     >
@@ -32,6 +32,7 @@ export function AccountInactiveIcon({
         <path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" />
         <path d="M3 3l18 18" />
       </svg>
+      <Tip label={label} side="top" />
     </span>
   );
 }

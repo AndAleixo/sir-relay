@@ -1,3 +1,4 @@
+import { Tip } from "@/components/ui/tip";
 import { cn } from "@/lib/cn";
 import type { TelegramLinkStatus } from "@/domain/types";
 
@@ -29,15 +30,15 @@ export function TelegramStatusIcon({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center",
+        "group relative inline-flex shrink-0 items-center justify-center",
         status === "linked" ? "text-emerald-600" : "text-amber-500",
         className,
       )}
-      title={label}
       aria-label={label}
       role="img"
     >
       <TelegramGlyph />
+      <Tip label={label} side="top" />
     </span>
   );
 }

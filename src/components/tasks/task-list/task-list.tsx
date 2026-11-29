@@ -11,6 +11,7 @@ import { Input, Textarea } from "@/components/ui/input";
 import { MarkDoneIcon } from "@/components/tasks/task-card/mark-done-icon";
 import { CheckIcon } from "@/components/ui/icons";
 import { popoverStyles } from "@/components/ui/popover";
+import { Tip } from "@/components/ui/tip";
 import { useSync } from "@/components/sync";
 import { useDismissable } from "@/hooks/use-dismissable";
 import { useFadeOpen } from "@/hooks/use-fade-open";
@@ -283,19 +284,18 @@ function TaskListRow({
               href={detailHref}
               className={taskListStyles.rowOpen}
               aria-label={labels.menuOpen}
-              title={labels.menuOpen}
             >
               {labels.menuOpen}
             </Link>
             {canMarkDone ? (
               <button
                 type="button"
-                className={taskListStyles.rowMarkDone}
+                className={cn(taskListStyles.rowMarkDone, "group relative")}
                 aria-label={labels.markDone}
-                title={labels.markDone}
                 onClick={() => void saveStatus("done")}
               >
                 <MarkDoneIcon />
+                <Tip label={labels.markDone} side="left" />
               </button>
             ) : null}
           </div>

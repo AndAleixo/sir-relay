@@ -90,7 +90,7 @@ export function AccountProfile({
                 </Button>
               </div>
               {nameError === "short" ? (
-                <Banner variant="severity">{t("profile.nameTooShort")}</Banner>
+                <Banner variant="danger">{t("profile.nameTooShort")}</Banner>
               ) : null}
           </form>
           <div className="space-y-2 border-t border-[var(--border)] pt-3">
@@ -116,7 +116,7 @@ export function AccountProfile({
         </CardHeader>
         <CardBody className="space-y-3">
           {passwordErrorMessage ? (
-            <Banner variant="severity">{passwordErrorMessage}</Banner>
+            <Banner variant="danger">{passwordErrorMessage}</Banner>
           ) : null}
           <form
             action={profileChangePasswordForm.bind(null, locale)}
@@ -213,6 +213,16 @@ export function AccountProfile({
         </Card>
       ) : null}
 
+      <div className="md:col-span-2">
+        <ButtonLink
+          href={`/${locale}/profile/delete`}
+          variant="ghost"
+          className="w-full text-[var(--danger)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] sm:w-auto"
+        >
+          {t("profile.deleteAccount")}
+        </ButtonLink>
+      </div>
+
       <Card className="min-w-0 md:col-span-2">
         <CardHeader>
           <h2 className="text-sm font-semibold">{t("profile.aboutTitle")}</h2>
@@ -246,20 +256,13 @@ export function AccountProfile({
         </CardBody>
       </Card>
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between md:col-span-2">
+      <div className="md:col-span-2">
         <LogoutButton
           locale={locale}
           label={t("common.logout")}
           variant="secondary"
           className="w-full sm:w-auto"
         />
-        <ButtonLink
-          href={`/${locale}/profile/delete`}
-          variant="ghost"
-          className="w-full text-[var(--severity)] hover:bg-[var(--severity-soft)] hover:text-[var(--severity)] sm:w-auto"
-        >
-          {t("profile.deleteAccount")}
-        </ButtonLink>
       </div>
     </div>
   );

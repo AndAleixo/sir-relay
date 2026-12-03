@@ -932,7 +932,11 @@
     "deleteAccount": "Eliminar cuenta",
     "deleteAccountHint": "Elimina la cuenta de forma permanente. Sales de todos los grupos (la ownership se transfiere si quedan miembros). Las tareas asignadas a ti se eliminan. No se puede deshacer.",
     "deleteAccountConfirm": "¿Eliminar tu cuenta permanentemente? No se puede deshacer.",
-    "deleteAccountFailed": "No se pudo eliminar la cuenta. Inténtalo de nuevo o contacta soporte."
+    "deleteAccountFailed": "No se pudo eliminar la cuenta. Inténtalo de nuevo o contacta soporte.",
+    "aboutTitle": "Acerca de",
+    "aboutHelp": "Ayuda",
+    "aboutOtherProducts": "Otros productos de Sir",
+    "aboutSiblingLink": "SLearn · Practica inglés con vídeos cortos ↗"
   },
   "events": {
     "empty": "Sin alertas aún. Completar una tarea o una fecha de vencimiento puede generar uno.",
@@ -1009,7 +1013,9 @@
         "body": "No clasificamos a las personas ni medimos velocidad. Tareas y fechas bastan."
       }
     },
-    "footerCopy": "© {year} Sir · SRelay",
+    "footerCopy": "© {year} Sir",
+    "productsNav": "Otros productos de Sir",
+    "siblingLink": "SLearn · Practica inglés con vídeos cortos ↗",
     "faqTitle": "Preguntas frecuentes",
     "faq": {
       "what": {

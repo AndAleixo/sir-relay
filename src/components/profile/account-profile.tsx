@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
   profileChangePasswordForm,
@@ -25,6 +26,7 @@ export type AccountProfileProps = {
   telegramStatus: TelegramLinkStatus;
   telegramUrl: string;
   showTelegram: boolean;
+  siblingUrl: string;
   nameError?: string;
   passwordErrorMessage?: string | null;
 };
@@ -35,10 +37,13 @@ export function AccountProfile({
   telegramStatus,
   telegramUrl,
   showTelegram,
+  siblingUrl,
   nameError,
   passwordErrorMessage,
 }: AccountProfileProps) {
   const t = useTranslations();
+  const aboutLink =
+    "inline-flex min-h-11 items-center text-sm text-[var(--text-primary)] hover:underline";
 
   return (
     <div className="grid max-w-3xl gap-3 md:max-w-4xl md:grid-cols-2 md:gap-4">
@@ -207,6 +212,39 @@ export function AccountProfile({
           </CardBody>
         </Card>
       ) : null}
+
+      <Card className="min-w-0 md:col-span-2">
+        <CardHeader>
+          <h2 className="text-sm font-semibold">{t("profile.aboutTitle")}</h2>
+        </CardHeader>
+        <CardBody>
+          <ul className="space-y-1">
+            <li>
+              <Link href={`/${locale}/privacy`} className={aboutLink}>
+                {t("legal.privacy")}
+              </Link>
+            </li>
+            <li>
+              <Link href={`/${locale}/terms`} className={aboutLink}>
+                {t("legal.terms")}
+              </Link>
+            </li>
+            <li>
+              <Link href={`/${locale}/contact`} className={aboutLink}>
+                {t("profile.aboutHelp")}
+              </Link>
+            </li>
+            <li className="border-t border-[var(--border)] pt-2">
+              <p className="mb-1 text-xs text-[var(--text-muted)]">
+                {t("profile.aboutOtherProducts")}
+              </p>
+              <a href={siblingUrl} className={aboutLink} rel="noopener noreferrer">
+                {t("profile.aboutSiblingLink")}
+              </a>
+            </li>
+          </ul>
+        </CardBody>
+      </Card>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between md:col-span-2">
         <LogoutButton

@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/layout/app-shell";
 import { AccountProfile } from "@/components/profile/account-profile";
 import { telegramBotUrl } from "@/lib/app-url";
 import { requireSession } from "@/lib/require-session";
+import { siblingProductHome } from "@/lib/sibling-product";
 import { getServices } from "@/services";
 
 export default async function ProfilePage({
@@ -54,6 +55,7 @@ export default async function ProfilePage({
         telegramStatus={telegramStatus}
         telegramUrl={telegramUrl}
         showTelegram={showTelegram}
+        siblingUrl={siblingProductHome(locale)}
         nameError={nameError}
         passwordErrorMessage={passwordErrorMessage}
       />

@@ -932,7 +932,11 @@
     "deleteAccount": "Delete account",
     "deleteAccountHint": "Permanently deletes your account. You leave every group (ownership transfers when others remain). Tasks assigned to you are removed. This cannot be undone.",
     "deleteAccountConfirm": "Delete your account permanently? This cannot be undone.",
-    "deleteAccountFailed": "Could not delete the account. Try again or contact support."
+    "deleteAccountFailed": "Could not delete the account. Try again or contact support.",
+    "aboutTitle": "About",
+    "aboutHelp": "Help",
+    "aboutOtherProducts": "Other Sir products",
+    "aboutSiblingLink": "SLearn · Practice English with short videos ↗"
   },
   "events": {
     "empty": "No alerts yet. Completing a task or a due date can trigger one.",
@@ -1009,7 +1013,9 @@
         "body": "We don’t rank people or track velocity. Tasks and due dates are enough."
       }
     },
-    "footerCopy": "© {year} Sir · SRelay",
+    "footerCopy": "© {year} Sir",
+    "productsNav": "Other Sir products",
+    "siblingLink": "SLearn · Practice English with short videos ↗",
     "faqTitle": "FAQ",
     "faq": {
       "what": {

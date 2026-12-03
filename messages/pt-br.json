@@ -932,7 +932,11 @@
     "deleteAccount": "Excluir conta",
     "deleteAccountHint": "Exclui a conta de forma permanente. Você sai de todos os grupos (a propriedade passa se houver outros membros). Tarefas atribuídas a você são removidas. Não dá para desfazer.",
     "deleteAccountConfirm": "Excluir sua conta permanentemente? Não dá para desfazer.",
-    "deleteAccountFailed": "Não foi possível excluir a conta. Tente de novo ou fale com o suporte."
+    "deleteAccountFailed": "Não foi possível excluir a conta. Tente de novo ou fale com o suporte.",
+    "aboutTitle": "Sobre",
+    "aboutHelp": "Ajuda",
+    "aboutOtherProducts": "Outros produtos da Sir",
+    "aboutSiblingLink": "SLearn · Pratique inglês com vídeos curtos ↗"
   },
   "events": {
     "empty": "Sem alertas ainda. Concluir uma tarefa ou um prazo pode gerar um.",
@@ -1009,7 +1013,9 @@
         "body": "Não ranqueamos pessoas nem medimos velocidade. Tarefas e prazos bastam."
       }
     },
-    "footerCopy": "© {year} Sir · SRelay",
+    "footerCopy": "© {year} Sir",
+    "productsNav": "Outros produtos da Sir",
+    "siblingLink": "SLearn · Pratique inglês com vídeos curtos ↗",
     "faqTitle": "Perguntas frequentes",
     "faq": {
       "what": {

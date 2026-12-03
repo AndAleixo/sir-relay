@@ -59,11 +59,14 @@ export const landingStyles = {
   faqAnswer: "pb-4 pr-8 text-sm leading-relaxed text-[var(--text-muted)]",
   footer: "border-t border-[var(--border)] bg-surface-card",
   footerInner:
-    "mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10 md:flex-row md:items-center md:justify-between md:px-6",
-  footerLinks: "flex flex-wrap gap-x-4 gap-y-2 text-sm text-[var(--text-muted)]",
+    "mx-auto flex w-full max-w-6xl flex-col items-start gap-4 px-4 py-10 md:px-6",
+  footerTop:
+    "flex w-full flex-col items-start gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-6 md:gap-y-2",
+  footerGroup: "flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-1",
   footerLink:
-    "inline-flex min-h-11 items-center hover:text-[var(--text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent",
-  footerCopy: "text-sm text-[var(--text-muted)]",
+    "inline-flex min-h-11 items-center text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent",
+  footerCopy:
+    "flex flex-wrap items-center gap-x-2 text-sm text-[var(--text-muted)]",
   /** Mini IDE chrome for the landing editor section (decorative). */
   ideShell:
     "flex h-full min-h-[22rem] flex-col overflow-hidden rounded-card border border-[#2b2b2b] bg-[#1e1e1e] text-[#cccccc] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] selection:bg-[#eab308] selection:text-[#0a0a0a]",

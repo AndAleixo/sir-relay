@@ -59,7 +59,7 @@ export default async function LocaleHomePage({
         <LandingContactNote locale={locale} />
         <LandingFaq />
       </main>
-      <SiteFooter locale={locale} variant="marketing" returnTo={returnTo} />
+      <SiteFooter locale={locale} variant="marketing" />
     </div>
   );
 }

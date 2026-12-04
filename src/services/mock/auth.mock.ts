@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import type { Session, User } from "@/domain/types";
 import type { Locale } from "@/domain/types";
 import { defaultLocale } from "@/i18n/config";
@@ -6,7 +6,11 @@ import { hydrateSession } from "@/lib/session-hydrate";
 import { assertPasswordForSet } from "@/lib/password-policy";
 import { isLoginLocked } from "@/lib/login-lockout";
 import { CURRENT_LEGAL_VERSION, needsLegalAccept } from "@/lib/legal";
-import type { AuthService, SignupResult } from "@/services/contracts";
+import type {
+  AuthService,
+  AuthSessionInfo,
+  SignupResult,
+} from "@/services/contracts";
 import {
   findAnyMockUserByEmail,
   findMockUserByEmail,
@@ -35,8 +39,17 @@ type MockSecState = {
   lockedUntil: Date | null;
 };
 
+type MockAuthRow = {
+  id: string;
+  userId: string;
+  userAgent: string;
+  createdAt: string;
+  lastSeenAt: string;
+};
+
 /** ponytail: in-memory SEC state for mock — resets on process restart. */
 const mockSec = new Map<string, MockSecState>();
+const mockAuthSessions = new Map<string, MockAuthRow>();
 
 function sec(userId: string): MockSecState {
   let state = mockSec.get(userId);
@@ -47,7 +60,25 @@ function sec(userId: string): MockSecState {
   return state;
 }
 
-type MockCookieSession = Session & { tokenVersion?: number };
+async function requestUserAgent(): Promise<string> {
+  const h = await headers();
+  return (h.get("user-agent") ?? "").slice(0, 512);
+}
+
+function createMockAuthSession(userId: string, userAgent: string): MockAuthRow {
+  const now = new Date().toISOString();
+  const row: MockAuthRow = {
+    id: `sess-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    userId,
+    userAgent,
+    createdAt: now,
+    lastSeenAt: now,
+  };
+  mockAuthSessions.set(row.id, row);
+  return row;
+}
+
+type MockCookieSession = Session & { tokenVersion?: number; sessionId?: string };
 
 const cookieOptions = {
   httpOnly: true,
@@ -65,17 +96,24 @@ async function readSession(): Promise<Session | null> {
     const fresh = findMockUserById(parsed.user.id);
     if (!fresh) return null;
     if ((parsed.tokenVersion ?? 0) !== sec(fresh.id).tokenVersion) return null;
-    return hydrateSession(
+    const sid = parsed.sessionId;
+    if (!sid || !mockAuthSessions.has(sid)) return null;
+    const auth = mockAuthSessions.get(sid)!;
+    if (auth.userId !== fresh.id) return null;
+    auth.lastSeenAt = new Date().toISOString();
+    const hydrated = hydrateSession(
       {
         user: {
           ...fresh,
           needsLegalAccept: needsLegalAccept(fresh.termsVersion),
         },
         activeGroupId: parsed.activeGroupId ?? null,
+        sessionId: sid,
       },
       mockGroupMembershipLookup,
       { autoPickGroup: false },
     );
+    return hydrated ? { ...hydrated, sessionId: sid } : null;
   } catch {
     return null;
   }
@@ -83,7 +121,7 @@ async function readSession(): Promise<Session | null> {
 
 async function writeSession(
   session: Session | null,
-  options: { autoPickGroup?: boolean } = {},
+  options: { autoPickGroup?: boolean; fresh?: boolean } = {},
 ) {
   const jar = await cookies();
   if (!session) {
@@ -95,8 +133,16 @@ async function writeSession(
     jar.delete(MOCK_SESSION_COOKIE);
     return;
   }
+  let sid = options.fresh ? undefined : session.sessionId ?? hydrated.sessionId;
+  if (!sid || !mockAuthSessions.has(sid)) {
+    sid = createMockAuthSession(
+      hydrated.user.id,
+      await requestUserAgent(),
+    ).id;
+  }
   const cookieBody: MockCookieSession = {
     ...hydrated,
+    sessionId: sid,
     tokenVersion: sec(hydrated.user.id).tokenVersion,
   };
   jar.set(MOCK_SESSION_COOKIE, JSON.stringify(cookieBody), cookieOptions);
@@ -146,7 +192,7 @@ export class MockAuthService implements AuthService {
     state.lockedUntil = null;
 
     const session = buildSession(user);
-    await writeSession(session);
+    await writeSession(session, { fresh: true });
     return session;
   }
 
@@ -189,7 +235,7 @@ export class MockAuthService implements AuthService {
 
       // P1-AUTH-14: auto-pick group → teammate /tasks via resolveEntryPath.
       const session = buildSession(updated);
-      await writeSession(session);
+      await writeSession(session, { fresh: true });
       return { kind: "session", session };
     }
 
@@ -209,19 +255,55 @@ export class MockAuthService implements AuthService {
 
     // Mock: skip inbox verify so demos stay one-click.
     const session: Session = { user: { ...user }, activeGroupId: null };
-    await writeSession(session, { autoPickGroup: false });
-    const hydrated = hydrateSession(session, mockGroupMembershipLookup, {
-      autoPickGroup: false,
-    })!;
+    await writeSession(session, { autoPickGroup: false, fresh: true });
+    const hydrated = (await readSession())!;
     return { kind: "session", session: hydrated };
   }
 
   async logout(): Promise<void> {
     const current = await readSession();
+    if (current?.sessionId) {
+      mockAuthSessions.delete(current.sessionId);
+    }
+    await writeSession(null);
+  }
+
+  async logoutEverywhere(): Promise<void> {
+    const current = await readSession();
     if (current) {
+      for (const [id, row] of mockAuthSessions) {
+        if (row.userId === current.user.id) mockAuthSessions.delete(id);
+      }
       sec(current.user.id).tokenVersion += 1;
     }
     await writeSession(null);
+  }
+
+  async listSessions(): Promise<AuthSessionInfo[]> {
+    const current = await readSession();
+    if (!current) return [];
+    return [...mockAuthSessions.values()]
+      .filter((row) => row.userId === current.user.id)
+      .sort((a, b) => b.lastSeenAt.localeCompare(a.lastSeenAt))
+      .map((row) => ({
+        id: row.id,
+        userAgent: row.userAgent,
+        createdAt: row.createdAt,
+        lastSeenAt: row.lastSeenAt,
+        current: row.id === current.sessionId,
+      }));
+  }
+
+  async revokeSession(sessionId: string): Promise<"ok" | "logged_out"> {
+    const current = await readSession();
+    if (!current) return "logged_out";
+    const row = mockAuthSessions.get(sessionId);
+    if (row?.userId === current.user.id) mockAuthSessions.delete(sessionId);
+    if (sessionId === current.sessionId) {
+      await writeSession(null);
+      return "logged_out";
+    }
+    return "ok";
   }
 
   async changePassword(
@@ -243,10 +325,16 @@ export class MockAuthService implements AuthService {
     const updated = patchUser(userId, { mustChangePassword: false });
     if (!updated) throw new Error("User not found");
 
+    for (const [id, row] of mockAuthSessions) {
+      if (row.userId === userId) mockAuthSessions.delete(id);
+    }
     sec(userId).tokenVersion += 1;
 
     const current = await readSession();
-    await writeSession(buildSession(updated, current?.activeGroupId ?? null));
+    await writeSession(
+      buildSession(updated, current?.activeGroupId ?? null),
+      { fresh: true },
+    );
     return { ...updated };
   }
 
@@ -285,7 +373,7 @@ export class MockAuthService implements AuthService {
       { ...user, mustChangePassword: false },
       invite.groupId,
     );
-    await writeSession(session);
+    await writeSession(session, { fresh: true });
     return session;
   }
 
@@ -378,7 +466,7 @@ export class MockAuthService implements AuthService {
     }
 
     const session = buildSession(user, activeGroupId);
-    await writeSession(session);
+    await writeSession(session, { fresh: true });
     return session;
   }
 
@@ -401,6 +489,9 @@ export class MockAuthService implements AuthService {
 
     // ponytail: mock has no FK — soft-disable so demos can't log back in.
     patchUser(userId, { active: false });
+    for (const [id, row] of mockAuthSessions) {
+      if (row.userId === userId) mockAuthSessions.delete(id);
+    }
     sec(userId).tokenVersion += 1;
     await writeSession(null);
   }

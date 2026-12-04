@@ -936,7 +936,16 @@
     "aboutTitle": "About",
     "aboutHelp": "Help",
     "aboutOtherProducts": "Other Sir products",
-    "aboutSiblingLink": "SLearn · Practice English with short videos ↗"
+    "aboutSiblingLink": "SLearn · Practice English with short videos ↗",
+    "dangerTitle": "Danger zone",
+    "dangerLead": "Permanent account actions.",
+    "sessionsTitle": "Sessions",
+    "sessionsLead": "Devices signed in to your account.",
+    "sessionsThisDevice": "This device",
+    "sessionsLastActive": "Last active {when}",
+    "sessionsRevoke": "Sign out",
+    "sessionsEmpty": "No active sessions.",
+    "logoutEverywhere": "Sign out everywhere"
   },
   "events": {
     "empty": "No alerts yet. Completing a task or a due date can trigger one.",

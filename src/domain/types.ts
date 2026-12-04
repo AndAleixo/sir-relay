@@ -138,4 +138,6 @@ export interface Session {
   user: User;
   /** Selected group — required before app routes (tasks, teammates, …). */
   activeGroupId: string | null;
+  /** AuthSession row id when signed in via browser cookie. */
+  sessionId?: string;
 }

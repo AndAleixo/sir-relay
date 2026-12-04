@@ -157,6 +157,20 @@ export async function logoutAction(locale: string) {
   redirect(`/${locale}`);
 }
 
+export async function logoutEverywhereAction(locale: string) {
+  await getServices().auth.logoutEverywhere();
+  redirect(`/${locale}`);
+}
+
+export async function revokeSessionAction(locale: string, formData: FormData) {
+  const sessionId = String(formData.get("sessionId") ?? "");
+  if (!sessionId) redirect(`/${locale}/profile`);
+  const result = await getServices().auth.revokeSession(sessionId);
+  if (result === "logged_out") redirect(`/${locale}`);
+  revalidatePath(`/${locale}/profile`);
+  redirect(`/${locale}/profile`);
+}
+
 export async function acceptLegalForm(locale: string, formData: FormData) {
   const acceptLegal = formData.get("acceptLegal") === "1";
   if (!acceptLegal) {

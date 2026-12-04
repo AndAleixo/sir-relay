@@ -17,7 +17,10 @@ import type {
   ManagedProject,
 } from "@/domain/types";
 import type { GroupTemplateId } from "@/lib/group-templates";
+import type { AuthSessionInfo } from "@/lib/session-device";
 import type { OperatorAlertService } from "@/services/alert.types";
+
+export type { AuthSessionInfo };
 
 export type OrganizationUser =
   | (User & { role: "operator" })
@@ -55,7 +58,13 @@ export interface AuthService {
     password: string,
     locale?: Locale,
   ): Promise<SignupResult>;
+  /** End the current browser session only. */
   logout(): Promise<void>;
+  /** End every browser session for this account. */
+  logoutEverywhere(): Promise<void>;
+  listSessions(): Promise<AuthSessionInfo[]>;
+  /** Revoke one session. `logged_out` when it was the current cookie. */
+  revokeSession(sessionId: string): Promise<"ok" | "logged_out">;
   changePassword(
     userId: string,
     currentPassword: string,

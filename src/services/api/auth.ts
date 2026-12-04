@@ -1,6 +1,11 @@
+import { headers } from "next/headers";
 import type { Locale, Session, User } from "@/domain/types";
 import { defaultLocale } from "@/i18n/config";
-import type { AuthService, SignupResult } from "@/services/contracts";
+import type {
+  AuthService,
+  AuthSessionInfo,
+  SignupResult,
+} from "@/services/contracts";
 import { writeAudit, writeAuditFromSession } from "@/lib/audit";
 import { CURRENT_LEGAL_VERSION } from "@/lib/legal";
 import { sendMail } from "@/lib/mail/mail";
@@ -19,6 +24,7 @@ import {
   writeSessionPayload,
   type SessionPayload,
 } from "@/lib/session-cookie";
+import { SESSION_TOUCH_MS } from "@/lib/session-device";
 import { hashToken } from "@/lib/token-hash";
 import { personalGroupName } from "@/lib/group-templates";
 import { apiGroupService } from "@/services/api/groups";
@@ -29,18 +35,30 @@ import {
 } from "@/services/api/membership";
 import { toTeammate, toUser, fromLocale, toLocale } from "@/services/api/mappers";
 
-type HydrateOptions = { autoPickGroup?: boolean };
+type HydrateOptions = {
+  autoPickGroup?: boolean;
+  /** Reuse an existing AuthSession id (group switch / refresh). */
+  reuseSid?: string | null;
+  /** Always insert a new AuthSession (login / signup). */
+  fresh?: boolean;
+};
 
 async function loadDbUser(userId: string) {
   return prisma.user.findUnique({ where: { id: userId } });
+}
+
+async function requestUserAgent(): Promise<string> {
+  const h = await headers();
+  return (h.get("user-agent") ?? "").slice(0, 512);
 }
 
 function payloadFor(
   userId: string,
   activeGroupId: string | null,
   tokenVersion: number,
+  sid: string,
 ): SessionPayload {
-  return { userId, activeGroupId, tokenVersion };
+  return { userId, activeGroupId, tokenVersion, sid };
 }
 
 async function hydrateFromPayload(
@@ -51,6 +69,21 @@ async function hydrateFromPayload(
   if (!row || !row.active) return null;
   if (payload.tokenVersion !== row.tokenVersion) return null;
 
+  const authSession = await prisma.authSession.findUnique({
+    where: { id: payload.sid },
+  });
+  if (!authSession || authSession.userId !== payload.userId) return null;
+
+  const age = Date.now() - authSession.lastSeenAt.getTime();
+  if (age >= SESSION_TOUCH_MS) {
+    void prisma.authSession
+      .update({
+        where: { id: payload.sid },
+        data: { lastSeenAt: new Date() },
+      })
+      .catch(() => undefined);
+  }
+
   const autoPick = options.autoPickGroup !== false;
   let activeGroupId = payload.activeGroupId;
   if (!activeGroupId && autoPick) {
@@ -58,16 +91,40 @@ async function hydrateFromPayload(
   }
 
   if (!activeGroupId) {
-    return { user: toUser(row), activeGroupId: null };
+    return {
+      user: toUser(row),
+      activeGroupId: null,
+      sessionId: payload.sid,
+    };
   }
 
   const role = await roleInGroupAsync(row.id, activeGroupId);
   if (!role || !(await hasMembershipAsync(row.id, activeGroupId))) {
-    return { user: toUser(row), activeGroupId: null };
+    return {
+      user: toUser(row),
+      activeGroupId: null,
+      sessionId: payload.sid,
+    };
   }
 
   const user = role === "teammate" ? toTeammate(row, role) : toUser(row, role);
-  return { user, activeGroupId };
+  return { user, activeGroupId, sessionId: payload.sid };
+}
+
+async function resolveSid(
+  userId: string,
+  options: HydrateOptions,
+): Promise<string> {
+  if (!options.fresh && options.reuseSid) {
+    const existing = await prisma.authSession.findUnique({
+      where: { id: options.reuseSid },
+    });
+    if (existing && existing.userId === userId) return existing.id;
+  }
+  const created = await prisma.authSession.create({
+    data: { userId, userAgent: await requestUserAgent() },
+  });
+  return created.id;
 }
 
 async function persistSession(
@@ -76,7 +133,8 @@ async function persistSession(
   tokenVersion: number,
   options: HydrateOptions = {},
 ): Promise<Session> {
-  const payload = payloadFor(userId, activeGroupId, tokenVersion);
+  const sid = await resolveSid(userId, options);
+  const payload = payloadFor(userId, activeGroupId, tokenVersion, sid);
   const session = await hydrateFromPayload(payload, options);
   if (!session) throw new Error("Invalid session");
   await writeSessionPayload(payload);
@@ -190,6 +248,7 @@ export class ApiAuthService implements AuthService {
     const activeGroupId = await pickDefaultGroupIdAsync(row.id);
     const session = await persistSession(row.id, activeGroupId, row.tokenVersion, {
       autoPickGroup: true,
+      fresh: true,
     });
     void writeAuditFromSession(session, "login");
     return session;
@@ -251,7 +310,7 @@ export class ApiAuthService implements AuthService {
         existing.id,
         activeGroupId,
         row.tokenVersion,
-        { autoPickGroup: true },
+        { autoPickGroup: true, fresh: true },
       );
       void writeAuditFromSession(session, "login");
       return { kind: "session", session };
@@ -287,12 +346,58 @@ export class ApiAuthService implements AuthService {
         actorType: "system",
         actorId: payload.userId,
       });
-      await prisma.user.update({
-        where: { id: payload.userId },
-        data: { tokenVersion: { increment: 1 } },
-      });
+      await prisma.authSession.deleteMany({ where: { id: payload.sid } });
     }
     await writeSessionPayload(null);
+  }
+
+  async logoutEverywhere(): Promise<void> {
+    const payload = await readSessionPayload();
+    if (payload) {
+      void writeAudit({
+        groupId: payload.activeGroupId,
+        action: "logout",
+        actorType: "system",
+        actorId: payload.userId,
+      });
+      await prisma.$transaction([
+        prisma.authSession.deleteMany({ where: { userId: payload.userId } }),
+        prisma.user.update({
+          where: { id: payload.userId },
+          data: { tokenVersion: { increment: 1 } },
+        }),
+      ]);
+    }
+    await writeSessionPayload(null);
+  }
+
+  async listSessions(): Promise<AuthSessionInfo[]> {
+    const payload = await readSessionPayload();
+    if (!payload) return [];
+    const rows = await prisma.authSession.findMany({
+      where: { userId: payload.userId },
+      orderBy: { lastSeenAt: "desc" },
+    });
+    return rows.map((row) => ({
+      id: row.id,
+      userAgent: row.userAgent,
+      createdAt: row.createdAt.toISOString(),
+      lastSeenAt: row.lastSeenAt.toISOString(),
+      current: row.id === payload.sid,
+    }));
+  }
+
+  async revokeSession(sessionId: string): Promise<"ok" | "logged_out"> {
+    const payload = await readSessionPayload();
+    if (!payload) return "logged_out";
+    await prisma.authSession.deleteMany({
+      where: { id: sessionId, userId: payload.userId },
+    });
+    if (sessionId === payload.sid) {
+      await writeSessionPayload(null);
+      return "logged_out";
+    }
+    return "ok";
   }
 
   async changePassword(
@@ -311,6 +416,7 @@ export class ApiAuthService implements AuthService {
       throw new Error("Invalid password");
     }
 
+    const payload = await readSessionPayload();
     const updated = await prisma.user.update({
       where: { id: userId },
       data: {
@@ -319,12 +425,13 @@ export class ApiAuthService implements AuthService {
         tokenVersion: { increment: 1 },
       },
     });
+    await prisma.authSession.deleteMany({ where: { userId } });
 
-    const payload = await readSessionPayload();
     if (payload?.userId === userId) {
-      await writeSessionPayload(
-        payloadFor(userId, payload.activeGroupId, updated.tokenVersion),
-      );
+      await persistSession(userId, payload.activeGroupId, updated.tokenVersion, {
+        autoPickGroup: false,
+        fresh: true,
+      });
     }
 
     const role = payload?.activeGroupId
@@ -398,6 +505,7 @@ export class ApiAuthService implements AuthService {
 
     return persistSession(invite.userId, invite.groupId, row.tokenVersion, {
       autoPickGroup: false,
+      fresh: true,
     });
   }
 
@@ -416,8 +524,10 @@ export class ApiAuthService implements AuthService {
       });
     }
 
+    const payload = await readSessionPayload();
     return persistSession(userId, groupId, row.tokenVersion, {
       autoPickGroup: false,
+      reuseSid: payload?.userId === userId ? payload.sid : null,
     });
   }
 
@@ -427,7 +537,7 @@ export class ApiAuthService implements AuthService {
     const row = await loadDbUser(user.id);
     if (!row) return;
     await writeSessionPayload(
-      payloadFor(user.id, payload.activeGroupId, row.tokenVersion),
+      payloadFor(user.id, payload.activeGroupId, row.tokenVersion, payload.sid),
     );
   }
 
@@ -460,6 +570,7 @@ export class ApiAuthService implements AuthService {
       payload?.userId === userId ? payload.activeGroupId : null;
     return persistSession(userId, activeGroupId, row.tokenVersion, {
       autoPickGroup: false,
+      reuseSid: payload?.userId === userId ? payload.sid : null,
     });
   }
 
@@ -488,16 +599,19 @@ export class ApiAuthService implements AuthService {
     const consumed = await consumeEmailToken(token, "password_reset");
     if (!consumed) throw new Error("Invalid token");
     const passwordHash = await hashPassword(password);
-    await prisma.user.update({
-      where: { id: consumed.userId },
-      data: {
-        passwordHash,
-        mustChangePassword: false,
-        tokenVersion: { increment: 1 },
-        failedLoginCount: 0,
-        lockedUntil: null,
-      },
-    });
+    await prisma.$transaction([
+      prisma.user.update({
+        where: { id: consumed.userId },
+        data: {
+          passwordHash,
+          mustChangePassword: false,
+          tokenVersion: { increment: 1 },
+          failedLoginCount: 0,
+          lockedUntil: null,
+        },
+      }),
+      prisma.authSession.deleteMany({ where: { userId: consumed.userId } }),
+    ]);
   }
 
   async verifyEmailWithToken(
@@ -524,6 +638,7 @@ export class ApiAuthService implements AuthService {
     }
     const session = await persistSession(row.id, activeGroupId, row.tokenVersion, {
       autoPickGroup: true,
+      fresh: true,
     });
     void writeAuditFromSession(session, "login");
     return session;

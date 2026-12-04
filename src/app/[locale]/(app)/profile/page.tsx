@@ -20,8 +20,9 @@ export default async function ProfilePage({
   const { passwordError, nameError } = await searchParams;
   const t = await getTranslations();
   const session = await requireSession(locale);
-  const { teammates, users } = getServices();
+  const { teammates, users, auth } = getServices();
   const { user } = session;
+  const sessions = await auth.listSessions();
   const teammate =
     user.role === "teammate" ? await teammates.getTeammate(user.id, { session }) : null;
 
@@ -56,6 +57,7 @@ export default async function ProfilePage({
         telegramUrl={telegramUrl}
         showTelegram={showTelegram}
         siblingUrl={siblingProductHome(locale)}
+        sessions={sessions}
         nameError={nameError}
         passwordErrorMessage={passwordErrorMessage}
       />

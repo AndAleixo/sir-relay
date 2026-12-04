@@ -28,16 +28,25 @@ export function hydrateSession(
   }
 
   if (!activeGroupId) {
-    return { user: { ...user }, activeGroupId: null };
+    return {
+      user: { ...user },
+      activeGroupId: null,
+      sessionId: raw.sessionId,
+    };
   }
 
   const role = groups.roleInGroup(user.id, activeGroupId);
   if (!role || !groups.hasMembership(user.id, activeGroupId)) {
-    return { user: { ...user }, activeGroupId: null };
+    return {
+      user: { ...user },
+      activeGroupId: null,
+      sessionId: raw.sessionId,
+    };
   }
 
   return {
     user: { ...user, role },
     activeGroupId,
+    sessionId: raw.sessionId,
   };
 }

@@ -104,8 +104,22 @@ model User {
   sentGroupInvitations     GroupInvitation[] @relation("GroupInvitationSender")
   receivedGroupInvitations GroupInvitation[] @relation("GroupInvitationRecipient")
   auditLogs                AuditLog[]
+  authSessions             AuthSession[]
 
   @@map("users")
+}
+
+/** Browser sessions for Conta → Sessões (JWT carries sid). */
+model AuthSession {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  userAgent  String   @default("") @map("user_agent")
+  createdAt  DateTime @default(now()) @map("created_at")
+  lastSeenAt DateTime @default(now()) @map("last_seen_at")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, lastSeenAt])
+  @@map("auth_sessions")
 }
 
 /** Bearer keys for editor extension + MCP. Plaintext shown once at create. */

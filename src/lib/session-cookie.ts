@@ -9,6 +9,8 @@ export type SessionPayload = {
   userId: string;
   activeGroupId: string | null;
   tokenVersion: number;
+  /** AuthSession row id. */
+  sid: string;
 };
 
 function sessionSecret(): Uint8Array {
@@ -32,6 +34,7 @@ export async function signSessionPayload(payload: SessionPayload): Promise<strin
     userId: payload.userId,
     activeGroupId: payload.activeGroupId,
     tokenVersion: payload.tokenVersion,
+    sid: payload.sid,
   })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
@@ -44,6 +47,8 @@ export async function verifySessionToken(token: string): Promise<SessionPayload 
     const { payload } = await jwtVerify(token, sessionSecret());
     const userId = payload.userId;
     if (typeof userId !== "string") return null;
+    const sid = payload.sid;
+    if (typeof sid !== "string" || !sid) return null;
     const activeGroupId =
       payload.activeGroupId === null || typeof payload.activeGroupId === "string"
         ? payload.activeGroupId
@@ -52,7 +57,7 @@ export async function verifySessionToken(token: string): Promise<SessionPayload 
       typeof payload.tokenVersion === "number" && Number.isFinite(payload.tokenVersion)
         ? payload.tokenVersion
         : 0;
-    return { userId, activeGroupId, tokenVersion };
+    return { userId, activeGroupId, tokenVersion, sid };
   } catch {
     return null;
   }

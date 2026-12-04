@@ -936,7 +936,16 @@
     "aboutTitle": "Sobre",
     "aboutHelp": "Ajuda",
     "aboutOtherProducts": "Outros produtos da Sir",
-    "aboutSiblingLink": "SLearn · Pratique inglês com vídeos curtos ↗"
+    "aboutSiblingLink": "SLearn · Pratique inglês com vídeos curtos ↗",
+    "dangerTitle": "Zona de risco",
+    "dangerLead": "Ações permanentes na conta.",
+    "sessionsTitle": "Sessões",
+    "sessionsLead": "Dispositivos com sessão aberta na sua conta.",
+    "sessionsThisDevice": "Este dispositivo",
+    "sessionsLastActive": "Ativo {when}",
+    "sessionsRevoke": "Sair",
+    "sessionsEmpty": "Nenhuma sessão ativa.",
+    "logoutEverywhere": "Sair em todos os dispositivos"
   },
   "events": {
     "empty": "Sem alertas ainda. Concluir uma tarefa ou um prazo pode gerar um.",

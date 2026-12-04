@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
+  logoutEverywhereAction,
   profileChangePasswordForm,
   profileUpdateNameForm,
   regenerateTelegramLinkAction,
+  revokeSessionAction,
 } from "@/app/actions/auth";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { PasswordFormFields } from "@/components/auth/password-form-fields";
@@ -19,6 +21,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { TelegramStatusIcon } from "@/components/ui/telegram-status-icon";
 import type { TelegramLinkStatus, User } from "@/domain/types";
+import type { AuthSessionInfo } from "@/lib/session-device";
+import { sessionDeviceLabel } from "@/lib/session-device";
+import { formatRelativeTime } from "@/lib/relative-time";
 
 export type AccountProfileProps = {
   locale: string;
@@ -27,6 +32,7 @@ export type AccountProfileProps = {
   telegramUrl: string;
   showTelegram: boolean;
   siblingUrl: string;
+  sessions: AuthSessionInfo[];
   nameError?: string;
   passwordErrorMessage?: string | null;
 };
@@ -38,6 +44,7 @@ export function AccountProfile({
   telegramUrl,
   showTelegram,
   siblingUrl,
+  sessions,
   nameError,
   passwordErrorMessage,
 }: AccountProfileProps) {
@@ -90,7 +97,7 @@ export function AccountProfile({
                 </Button>
               </div>
               {nameError === "short" ? (
-                <Banner variant="danger">{t("profile.nameTooShort")}</Banner>
+                <Banner variant="severity">{t("profile.nameTooShort")}</Banner>
               ) : null}
           </form>
           <div className="space-y-2 border-t border-[var(--border)] pt-3">
@@ -116,7 +123,7 @@ export function AccountProfile({
         </CardHeader>
         <CardBody className="space-y-3">
           {passwordErrorMessage ? (
-            <Banner variant="danger">{passwordErrorMessage}</Banner>
+            <Banner variant="severity">{passwordErrorMessage}</Banner>
           ) : null}
           <form
             action={profileChangePasswordForm.bind(null, locale)}
@@ -213,17 +220,25 @@ export function AccountProfile({
         </Card>
       ) : null}
 
-      <div className="md:col-span-2">
-        <ButtonLink
-          href={`/${locale}/profile/delete`}
-          variant="ghost"
-          className="w-full text-[var(--danger)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] sm:w-auto"
-        >
-          {t("profile.deleteAccount")}
-        </ButtonLink>
-      </div>
-
       <Card className="min-w-0 md:col-span-2">
+        <CardHeader>
+          <h2 className="text-sm font-semibold">{t("profile.dangerTitle")}</h2>
+          <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+            {t("profile.dangerLead")}
+          </p>
+        </CardHeader>
+        <CardBody>
+          <ButtonLink
+            href={`/${locale}/profile/delete`}
+            variant="ghost"
+            className="w-full text-[var(--danger)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] sm:w-auto"
+          >
+            {t("profile.deleteAccount")}
+          </ButtonLink>
+        </CardBody>
+      </Card>
+
+      <Card className="min-w-0">
         <CardHeader>
           <h2 className="text-sm font-semibold">{t("profile.aboutTitle")}</h2>
         </CardHeader>
@@ -256,14 +271,68 @@ export function AccountProfile({
         </CardBody>
       </Card>
 
-      <div className="md:col-span-2">
-        <LogoutButton
-          locale={locale}
-          label={t("common.logout")}
-          variant="secondary"
-          className="w-full sm:w-auto"
-        />
-      </div>
+      <Card className="min-w-0">
+        <CardHeader>
+          <h2 className="text-sm font-semibold">{t("profile.sessionsTitle")}</h2>
+          <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+            {t("profile.sessionsLead")}
+          </p>
+        </CardHeader>
+        <CardBody className="space-y-3">
+          {sessions.length === 0 ? (
+            <p className="text-sm text-[var(--text-muted)]">
+              {t("profile.sessionsEmpty")}
+            </p>
+          ) : (
+            <ul className="space-y-3">
+              {sessions.map((row) => (
+                <li
+                  key={row.id}
+                  className="flex flex-col gap-2 border-b border-[var(--border)] pb-3 last:border-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-[var(--text-primary)]">
+                      {sessionDeviceLabel(row.userAgent)}
+                      {row.current ? (
+                        <span className="ml-2 text-xs font-normal text-[var(--text-muted)]">
+                          {t("profile.sessionsThisDevice")}
+                        </span>
+                      ) : null}
+                    </p>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      {t("profile.sessionsLastActive", {
+                        when: formatRelativeTime(row.lastSeenAt, locale),
+                      })}
+                    </p>
+                  </div>
+                  {row.current ? (
+                    <LogoutButton
+                      locale={locale}
+                      label={t("common.logout")}
+                      variant="secondary"
+                      className="w-full sm:w-auto"
+                    />
+                  ) : (
+                    <form action={revokeSessionAction.bind(null, locale)}>
+                      <input type="hidden" name="sessionId" value={row.id} />
+                      <Button type="submit" variant="secondary" className="w-full sm:w-auto">
+                        {t("profile.sessionsRevoke")}
+                      </Button>
+                    </form>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="border-t border-[var(--border)] pt-3">
+            <form action={logoutEverywhereAction.bind(null, locale)}>
+              <Button type="submit" variant="secondary" className="w-full sm:w-auto">
+                {t("profile.logoutEverywhere")}
+              </Button>
+            </form>
+          </div>
+        </CardBody>
+      </Card>
     </div>
   );
 }

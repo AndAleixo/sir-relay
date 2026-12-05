@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { resolveEntryPath } from "@/lib/entry-route";
 import { safeConnectNext } from "@/lib/connect-next";
 import { publicPageMetadata } from "@/lib/seo";
@@ -119,10 +120,9 @@ export default async function LoginPage({
                     {t("auth.forgotLink")}
                   </Link>
                 </div>
-                <Input
+                <PasswordInput
                   id="password"
                   name="password"
-                  type="password"
                   required
                   autoComplete="current-password"
                 />

@@ -1,4 +1,4 @@
-import type { Locale, Task } from "@/domain/types";
+import type { Locale, Task, TaskDifficulty } from "@/domain/types";
 import type { AppLocale } from "@/i18n/config";
 import { defaultLocale, locales } from "@/i18n/config";
 import type { Prisma } from "@prisma/client";
@@ -41,12 +41,17 @@ type SeedProjectMsg = {
   categories: string[];
 };
 
+type SampleTaskMsg = {
+  title: string;
+  description: string;
+};
+
 type GroupsTemplatesMsg = {
   personal: { nameSuggestion: string };
   shop: { nameSuggestion: string };
   software: { nameSuggestion: string };
   operations: { nameSuggestion: string };
-  sampleTasks: Record<SampleTaskKey, string>;
+  sampleTasks: Record<SampleTaskKey, SampleTaskMsg>;
   seedProjects: Record<GroupTemplateId, SeedProjectMsg[]>;
 };
 
@@ -58,39 +63,44 @@ const messagesByLocale: Record<AppLocale, { groups: { templates: GroupsTemplates
 
 const TEMPLATE_TASK_LAYOUT: Record<
   GroupTemplateId,
-  Array<{ titleKey: SampleTaskKey; projectIndex: number; categoryIndex?: number }>
+  Array<{
+    titleKey: SampleTaskKey;
+    difficulty: TaskDifficulty;
+    projectIndex: number;
+    categoryIndex?: number;
+  }>
 > = {
   personal: [
-    { titleKey: "payBill", projectIndex: 0, categoryIndex: 0 },
-    { titleKey: "bookAppointment", projectIndex: 0, categoryIndex: 1 },
-    { titleKey: "buyGroceries", projectIndex: 0, categoryIndex: 2 },
-    { titleKey: "planWeekend", projectIndex: 0, categoryIndex: 3 },
-    { titleKey: "completeCheck", projectIndex: 0, categoryIndex: 4 },
-    { titleKey: "askAiWeek", projectIndex: 0, categoryIndex: 4 },
+    { titleKey: "payBill", difficulty: "easy", projectIndex: 0, categoryIndex: 0 },
+    { titleKey: "bookAppointment", difficulty: "easy", projectIndex: 0, categoryIndex: 1 },
+    { titleKey: "buyGroceries", difficulty: "medium", projectIndex: 0, categoryIndex: 2 },
+    { titleKey: "planWeekend", difficulty: "medium", projectIndex: 0, categoryIndex: 3 },
+    { titleKey: "completeCheck", difficulty: "easy", projectIndex: 0, categoryIndex: 4 },
+    { titleKey: "askAiWeek", difficulty: "medium", projectIndex: 0, categoryIndex: 4 },
   ],
   shop: [
-    { titleKey: "countStockShelfA", projectIndex: 0, categoryIndex: 1 },
-    { titleKey: "logSupplierDeliveries", projectIndex: 0, categoryIndex: 1 },
-    { titleKey: "restockOutOfStock", projectIndex: 0, categoryIndex: 1 },
-    { titleKey: "reviewNearExpiry", projectIndex: 0, categoryIndex: 1 },
-    { titleKey: "completeCheck", projectIndex: 0, categoryIndex: 0 },
-    { titleKey: "askAiWeek", projectIndex: 0, categoryIndex: 1 },
+    { titleKey: "countStockShelfA", difficulty: "medium", projectIndex: 0, categoryIndex: 1 },
+    { titleKey: "logSupplierDeliveries", difficulty: "easy", projectIndex: 0, categoryIndex: 1 },
+    { titleKey: "restockOutOfStock", difficulty: "medium", projectIndex: 0, categoryIndex: 1 },
+    { titleKey: "reviewNearExpiry", difficulty: "hard", projectIndex: 0, categoryIndex: 1 },
+    { titleKey: "completeCheck", difficulty: "easy", projectIndex: 0, categoryIndex: 0 },
+    { titleKey: "askAiWeek", difficulty: "medium", projectIndex: 0, categoryIndex: 1 },
   ],
   software: [
-    { titleKey: "reviewPendingPr", projectIndex: 0, categoryIndex: 0 },
-    { titleKey: "fixReportedBug", projectIndex: 0, categoryIndex: 0 },
-    { titleKey: "prepareWeekRelease", projectIndex: 0, categoryIndex: 1 },
-    { titleKey: "writeReleaseNotes", projectIndex: 0, categoryIndex: 1 },
-    { titleKey: "completeCheck", projectIndex: 0, categoryIndex: 0 },
-    { titleKey: "askAiWeek", projectIndex: 0, categoryIndex: 0 },
+    { titleKey: "reviewPendingPr", difficulty: "medium", projectIndex: 0, categoryIndex: 0 },
+    { titleKey: "fixReportedBug", difficulty: "hard", projectIndex: 0, categoryIndex: 0 },
+    { titleKey: "prepareWeekRelease", difficulty: "hard", projectIndex: 0, categoryIndex: 1 },
+    { titleKey: "writeReleaseNotes", difficulty: "medium", projectIndex: 0, categoryIndex: 1 },
+    { titleKey: "completeCheck", difficulty: "easy", projectIndex: 0, categoryIndex: 0 },
+    { titleKey: "askAiWeek", difficulty: "medium", projectIndex: 0, categoryIndex: 0 },
   ],
   operations: [
-    { titleKey: "checkEquipmentStatus", projectIndex: 0, categoryIndex: 0 },
-    { titleKey: "updateShiftProcedure", projectIndex: 0, categoryIndex: 1 },
-    { titleKey: "walkTheFloor", projectIndex: 0, categoryIndex: 0 },
-    { titleKey: "confirmOpeningChecklist", projectIndex: 0, categoryIndex: 0 },
-    { titleKey: "completeCheck", projectIndex: 0, categoryIndex: 0 },
-    { titleKey: "askAiWeek", projectIndex: 0, categoryIndex: 1 },
+    { titleKey: "checkEquipmentStatus", difficulty: "medium", projectIndex: 0, categoryIndex: 0 },
+    { titleKey: "updateShiftProcedure", difficulty: "hard", projectIndex: 0, categoryIndex: 1 },
+    { titleKey: "walkTheFloor", difficulty: "easy", projectIndex: 0, categoryIndex: 0 },
+    { titleKey: "confirmOpeningChecklist", difficulty: "easy", projectIndex: 0, categoryIndex: 0 },
+    { titleKey: "completeCheck", difficulty: "easy", projectIndex: 0, categoryIndex: 0 },
+    { titleKey: "askAiWeek", difficulty: "medium", projectIndex: 0, categoryIndex: 1 },
   ],
 };
 
@@ -125,6 +135,8 @@ export type TemplateSeedPlan = {
   }>;
   tasks: Array<{
     title: string;
+    description: string;
+    difficulty: TaskDifficulty;
     projectIndex: number;
     categoryIndex?: number;
   }>;
@@ -136,11 +148,16 @@ export function buildTemplateSeedPlan(
 ): TemplateSeedPlan {
   const msg = templateMessages(locale);
   const projects = msg.seedProjects[templateId] ?? [];
-  const tasks = TEMPLATE_TASK_LAYOUT[templateId].map((row) => ({
-    title: msg.sampleTasks[row.titleKey],
-    projectIndex: row.projectIndex,
-    categoryIndex: row.categoryIndex,
-  }));
+  const tasks = TEMPLATE_TASK_LAYOUT[templateId].map((row) => {
+    const copy = msg.sampleTasks[row.titleKey];
+    return {
+      title: copy.title,
+      description: copy.description,
+      difficulty: row.difficulty,
+      projectIndex: row.projectIndex,
+      categoryIndex: row.categoryIndex,
+    };
+  });
   return { projects, tasks };
 }
 
@@ -192,7 +209,8 @@ export async function seedGroupTemplateInTransaction(
         id: `task-${now}-${sortOrder}`,
         groupId: input.groupId,
         title: task.title.slice(0, 200),
-        description: "",
+        description: task.description.slice(0, 10_000),
+        difficulty: task.difficulty,
         assigneeId: input.userId,
         createdById: input.userId,
         status: "todo",
@@ -227,11 +245,11 @@ export function buildMockSeedTasks(
     return {
       id: `task-seed-${Date.now()}-${index}`,
       title: task.title,
-      description: "",
+      description: task.description,
       assigneeId: userId,
       assigneeName,
       status: "todo",
-      difficulty: null,
+      difficulty: task.difficulty,
       dueDate: null,
       sortOrder: index,
       projectId,
@@ -251,6 +269,9 @@ if (process.env.NODE_ENV !== "production") {
       const plan = buildTemplateSeedPlan(templateId, locale);
       if (plan.projects.length === 0 || plan.tasks.length < 6) {
         console.error(`group-templates seed plan failed for ${templateId}@${locale}`);
+      }
+      if (plan.tasks.some((task) => !task.title.trim() || !task.description.trim())) {
+        console.error(`group-templates seed copy incomplete for ${templateId}@${locale}`);
       }
       const personal = personalGroupName(locale);
       if (!personal.trim()) {

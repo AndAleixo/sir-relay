@@ -4,7 +4,8 @@ import { useTranslations } from "next-intl";
 import { deleteAccountForm } from "@/app/actions/auth";
 import { Banner } from "@/components/ui/banner";
 import { Button } from "@/components/ui/button";
-import { Input, Label } from "@/components/ui/input";
+import { Label } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 
 export function DeleteAccountForm({
   locale,
@@ -34,10 +35,9 @@ export function DeleteAccountForm({
       >
         <div>
           <Label htmlFor="deletePassword">{t("auth.currentPassword")}</Label>
-          <Input
+          <PasswordInput
             id="deletePassword"
             name="password"
-            type="password"
             required
             autoComplete="current-password"
           />

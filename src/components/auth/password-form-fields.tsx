@@ -1,4 +1,5 @@
-import { Input, Label } from "@/components/ui/input";
+import { Label } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 
 type PasswordFormFieldsProps = {
   labels: {
@@ -19,10 +20,9 @@ export function PasswordFormFields({
       {requireCurrent ? (
         <div>
           <Label htmlFor="currentPassword">{labels.currentPassword}</Label>
-          <Input
+          <PasswordInput
             id="currentPassword"
             name="currentPassword"
-            type="password"
             required
             autoComplete="current-password"
           />
@@ -33,11 +33,10 @@ export function PasswordFormFields({
           {labels.newPassword}
         </Label>
         <p className="mt-0.5 text-xs text-[var(--text-muted)]">{labels.passwordHint}</p>
-        <Input
+        <PasswordInput
           id="newPassword"
           name="newPassword"
           className="mt-1.5"
-          type="password"
           required
           minLength={8}
           autoComplete="new-password"
@@ -45,10 +44,9 @@ export function PasswordFormFields({
       </div>
       <div>
         <Label htmlFor="confirmPassword">{labels.confirmPassword}</Label>
-        <Input
+        <PasswordInput
           id="confirmPassword"
           name="confirmPassword"
-          type="password"
           required
           minLength={8}
           autoComplete="off"

@@ -79,7 +79,9 @@
     "verifyTitle": "Email verification",
     "verifyConfirmHint": "Click below to confirm this email address and activate your account.",
     "verifyConfirm": "Confirm email",
-    "verifyInvalid": "This verification link is invalid or has expired."
+    "verifyInvalid": "This verification link is invalid or has expired.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "demo": {
     "tryDemo": "Try demo",
@@ -120,32 +122,44 @@
             "title": "Pay the electricity bill",
             "who": "self",
             "project": "HOM",
-            "due": true
+            "due": true,
+            "description": "Pay the electricity bill. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Book the dentist",
             "who": "Ana",
-            "project": "HOM"
+            "project": "HOM",
+            "description": "Book the dentist. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Buy school supplies",
             "who": "Luis",
-            "project": "FAM"
+            "project": "FAM",
+            "description": "Buy school supplies. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           },
           {
             "title": "Plan Sunday lunch",
             "who": "Sofia",
-            "project": "FAM"
+            "project": "FAM",
+            "description": "Plan Sunday lunch. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Renew the bus pass",
             "who": "self",
-            "project": "HOM"
+            "project": "HOM",
+            "description": "Renew the bus pass. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Call the landlord",
             "who": "Ana",
-            "project": "HOM"
+            "project": "HOM",
+            "description": "Call the landlord. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           }
         ]
       },
@@ -178,32 +192,44 @@
             "title": "Send the March invoice",
             "who": "Marta",
             "project": "BKS",
-            "due": true
+            "due": true,
+            "description": "Send the March invoice. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Reconcile the account",
             "who": "self",
-            "project": "BKS"
+            "project": "BKS",
+            "description": "Reconcile the account. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "File the tax receipt",
             "who": "Pedro",
-            "project": "BKS"
+            "project": "BKS",
+            "description": "File the tax receipt. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           },
           {
             "title": "Confirm the salaries",
             "who": "Elena",
-            "project": "PAY"
+            "project": "PAY",
+            "description": "Confirm the salaries. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Chase the late payment",
             "who": "self",
-            "project": "BKS"
+            "project": "BKS",
+            "description": "Chase the late payment. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Update the budget",
             "who": "Marta",
-            "project": "PAY"
+            "project": "PAY",
+            "description": "Update the budget. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           }
         ]
       },
@@ -236,32 +262,44 @@
             "title": "Fix the login bug",
             "who": "Daniel",
             "project": "APP",
-            "due": true
+            "due": true,
+            "description": "Fix the login bug. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Review the pull request",
             "who": "Laura",
-            "project": "APP"
+            "project": "APP",
+            "description": "Review the pull request. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Write the release notes",
             "who": "self",
-            "project": "REL"
+            "project": "REL",
+            "description": "Write the release notes. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           },
           {
             "title": "Update the README",
             "who": "Marco",
-            "project": "APP"
+            "project": "APP",
+            "description": "Update the README. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Test the signup form",
             "who": "self",
-            "project": "APP"
+            "project": "APP",
+            "description": "Test the signup form. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Tag the release",
             "who": "Laura",
-            "project": "REL"
+            "project": "REL",
+            "description": "Tag the release. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           }
         ]
       },
@@ -294,32 +332,44 @@
             "title": "Flash the prototype",
             "who": "self",
             "project": "BRD",
-            "due": true
+            "due": true,
+            "description": "Flash the prototype. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Order the sensors",
             "who": "Nina",
-            "project": "LAB"
+            "project": "LAB",
+            "description": "Order the sensors. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Measure the voltage",
             "who": "David",
-            "project": "BRD"
+            "project": "BRD",
+            "description": "Measure the voltage. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           },
           {
             "title": "Label the cables",
             "who": "Rosa",
-            "project": "LAB"
+            "project": "LAB",
+            "description": "Label the cables. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Log the test run",
             "who": "self",
-            "project": "BRD"
+            "project": "BRD",
+            "description": "Log the test run. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Return the spare parts",
             "who": "David",
-            "project": "LAB"
+            "project": "LAB",
+            "description": "Return the spare parts. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           }
         ]
       },
@@ -352,32 +402,44 @@
             "title": "Compare three quotes",
             "who": "self",
             "project": "ORD",
-            "due": true
+            "due": true,
+            "description": "Compare three quotes. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Confirm the delivery",
             "who": "Sara",
-            "project": "ORD"
+            "project": "ORD",
+            "description": "Confirm the delivery. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Count the stock",
             "who": "Ana",
-            "project": "STK"
+            "project": "STK",
+            "description": "Count the stock. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           },
           {
             "title": "Approve the purchase",
             "who": "Pedro",
-            "project": "ORD"
+            "project": "ORD",
+            "description": "Approve the purchase. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Call the supplier",
             "who": "self",
-            "project": "ORD"
+            "project": "ORD",
+            "description": "Call the supplier. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Update the reorder list",
             "who": "Ana",
-            "project": "STK"
+            "project": "STK",
+            "description": "Update the reorder list. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           }
         ]
       },
@@ -410,32 +472,44 @@
             "title": "Call the new lead",
             "who": "Laura",
             "project": "PIP",
-            "due": true
+            "due": true,
+            "description": "Call the new lead. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Send the proposal",
             "who": "self",
-            "project": "PIP"
+            "project": "PIP",
+            "description": "Send the proposal. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Follow up the quote",
             "who": "Marco",
-            "project": "PIP"
+            "project": "PIP",
+            "description": "Follow up the quote. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           },
           {
             "title": "Update the account notes",
             "who": "Marta",
-            "project": "ACC"
+            "project": "ACC",
+            "description": "Update the account notes. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "medium"
           },
           {
             "title": "Book the demo call",
             "who": "self",
-            "project": "PIP"
+            "project": "PIP",
+            "description": "Book the demo call. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "easy"
           },
           {
             "title": "Close the open quote",
             "who": "Laura",
-            "project": "ACC"
+            "project": "ACC",
+            "description": "Close the open quote. Note what’s left, get it done, and check the task off when finished.",
+            "difficulty": "hard"
           }
         ]
       }
@@ -554,24 +628,78 @@
         "nameSuggestion": "Operations"
       },
       "sampleTasks": {
-        "completeCheck": "Complete this task by clicking the check",
-        "askAiWeek": "Ask AI to create your week plan",
-        "payBill": "Pay a bill",
-        "bookAppointment": "Book an appointment",
-        "buyGroceries": "Buy groceries",
-        "planWeekend": "Plan the weekend",
-        "countStockShelfA": "Count stock on shelf A",
-        "logSupplierDeliveries": "Log supplier deliveries",
-        "restockOutOfStock": "Restock out-of-stock items",
-        "reviewNearExpiry": "Review products near expiry",
-        "reviewPendingPr": "Review the pending PR",
-        "fixReportedBug": "Fix the reported bug",
-        "prepareWeekRelease": "Prepare this week’s release",
-        "writeReleaseNotes": "Write release notes",
-        "checkEquipmentStatus": "Check equipment status",
-        "updateShiftProcedure": "Update the shift procedure",
-        "walkTheFloor": "Walk the floor",
-        "confirmOpeningChecklist": "Confirm opening checklist"
+        "completeCheck": {
+          "title": "Complete this task by clicking the check",
+          "description": "Tap the check on the card (or drag to Done) to mark it finished — the fastest everyday shortcut."
+        },
+        "askAiWeek": {
+          "title": "Ask AI to create your week plan",
+          "description": "Open Ask AI, describe the week in one sentence, then review drafts before accepting them onto the board."
+        },
+        "payBill": {
+          "title": "Pay a bill",
+          "description": "Pick an open bill, confirm the amount, and log it once the payment goes through."
+        },
+        "bookAppointment": {
+          "title": "Book an appointment",
+          "description": "Pick a date and time, confirm with the other person, and note the place or call link."
+        },
+        "buyGroceries": {
+          "title": "Buy groceries",
+          "description": "Make a short list of what’s missing, go to the shop, and tick items off as you grab them."
+        },
+        "planWeekend": {
+          "title": "Plan the weekend",
+          "description": "Choose one or two plans (outing, rest, chores) and align with anyone joining."
+        },
+        "countStockShelfA": {
+          "title": "Count stock on shelf A",
+          "description": "Count the units on shelf A and write the real quantity into the system or shop sheet."
+        },
+        "logSupplierDeliveries": {
+          "title": "Log supplier deliveries",
+          "description": "Check what arrived, note mismatches, and log the delivery with date and supplier."
+        },
+        "restockOutOfStock": {
+          "title": "Restock out-of-stock items",
+          "description": "Find gaps on the floor, pull from back stock, and refill what’s empty at the front."
+        },
+        "reviewNearExpiry": {
+          "title": "Review products near expiry",
+          "description": "Pull near-expiry items, prioritise sale or disposal, and update stock."
+        },
+        "reviewPendingPr": {
+          "title": "Review the pending PR",
+          "description": "Open the open pull request, review the diff, and leave a clear approve or comments."
+        },
+        "fixReportedBug": {
+          "title": "Fix the reported bug",
+          "description": "Reproduce the bug, pin down the cause, and open a PR with the fix plus a minimal test if useful."
+        },
+        "prepareWeekRelease": {
+          "title": "Prepare this week’s release",
+          "description": "Close the release checklist: version, changelog, environment, and who signs off deploy."
+        },
+        "writeReleaseNotes": {
+          "title": "Write release notes",
+          "description": "List what changed for end users in plain language — no internal jargon."
+        },
+        "checkEquipmentStatus": {
+          "title": "Check equipment status",
+          "description": "Walk the critical kit and note anything that needs maintenance or replacement."
+        },
+        "updateShiftProcedure": {
+          "title": "Update the shift procedure",
+          "description": "Review the current procedure, fix outdated steps, and tell the shift team."
+        },
+        "walkTheFloor": {
+          "title": "Walk the floor",
+          "description": "Walk the ops area, note risks or bottlenecks, and log what needs action."
+        },
+        "confirmOpeningChecklist": {
+          "title": "Confirm opening checklist",
+          "description": "Work through today’s opening list and tick each item only after checking on site."
+        }
       },
       "seedProjects": {
         "personal": [

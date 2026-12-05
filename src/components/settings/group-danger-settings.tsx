@@ -7,7 +7,8 @@ import type { GroupFormState } from "@/app/actions/groups";
 import { deleteGroupForm, leaveGroupForm } from "@/app/actions/groups";
 import { Banner } from "@/components/ui/banner";
 import { Button, buttonCompact } from "@/components/ui/button";
-import { Input, Label } from "@/components/ui/input";
+import { Label } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 
 const emptyFormState: GroupFormState = { error: null };
 
@@ -77,10 +78,9 @@ export function GroupDangerSettings({
           <input type="hidden" name="groupId" value={group.id} />
           <div>
             <Label htmlFor="leavePassword">{t("auth.currentPassword")}</Label>
-            <Input
+            <PasswordInput
               id="leavePassword"
               name="password"
-              type="password"
               required
               autoComplete="current-password"
             />
@@ -109,10 +109,9 @@ export function GroupDangerSettings({
             <input type="hidden" name="groupId" value={group.id} />
             <div>
               <Label htmlFor="deleteGroupPassword">{t("auth.currentPassword")}</Label>
-              <Input
+              <PasswordInput
                 id="deleteGroupPassword"
                 name="password"
-                type="password"
                 required
                 autoComplete="current-password"
               />

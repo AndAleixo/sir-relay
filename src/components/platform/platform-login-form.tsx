@@ -8,6 +8,7 @@ import {
 } from "@/app/actions/platform-auth";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 
 const initial: PlatformLoginState = { error: null };
 
@@ -47,10 +48,9 @@ export function PlatformLoginForm({
       </div>
       <div>
         <Label htmlFor="platform-password">{t("login.password")}</Label>
-        <Input
+        <PasswordInput
           id="platform-password"
           name="password"
-          type="password"
           autoComplete="current-password"
           required
           className="mt-1"

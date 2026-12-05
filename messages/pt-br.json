@@ -79,7 +79,9 @@
     "verifyTitle": "Verificação de e-mail",
     "verifyConfirmHint": "Clique abaixo para confirmar este e-mail e ativar a conta.",
     "verifyConfirm": "Confirmar e-mail",
-    "verifyInvalid": "Este link de verificação é inválido ou expirou."
+    "verifyInvalid": "Este link de verificação é inválido ou expirou.",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha"
   },
   "demo": {
     "tryDemo": "Experimentar demo",
@@ -120,32 +122,44 @@
             "title": "Pagar a conta de luz",
             "who": "self",
             "project": "CAS",
-            "due": true
+            "due": true,
+            "description": "Pagar a conta de luz. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Marcar o dentista",
             "who": "Ana",
-            "project": "CAS"
+            "project": "CAS",
+            "description": "Marcar o dentista. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Comprar material escolar",
             "who": "Luis",
-            "project": "FAM"
+            "project": "FAM",
+            "description": "Comprar material escolar. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           },
           {
             "title": "Combinar o almoço",
             "who": "Sofia",
-            "project": "FAM"
+            "project": "FAM",
+            "description": "Combinar o almoço. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Renovar o cartão de ônibus",
             "who": "self",
-            "project": "CAS"
+            "project": "CAS",
+            "description": "Renovar o cartão de ônibus. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Ligar para o proprietário",
             "who": "Ana",
-            "project": "CAS"
+            "project": "CAS",
+            "description": "Ligar para o proprietário. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           }
         ]
       },
@@ -178,32 +192,44 @@
             "title": "Enviar a fatura de março",
             "who": "Marta",
             "project": "CTA",
-            "due": true
+            "due": true,
+            "description": "Enviar a fatura de março. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Conciliar a conta",
             "who": "self",
-            "project": "CTA"
+            "project": "CTA",
+            "description": "Conciliar a conta. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Guardar o recibo",
             "who": "Pedro",
-            "project": "CTA"
+            "project": "CTA",
+            "description": "Guardar o recibo. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           },
           {
             "title": "Confirmar os salários",
             "who": "Elena",
-            "project": "FOL"
+            "project": "FOL",
+            "description": "Confirmar os salários. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Cobrar o pagamento",
             "who": "self",
-            "project": "CTA"
+            "project": "CTA",
+            "description": "Cobrar o pagamento. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Atualizar o orçamento",
             "who": "Marta",
-            "project": "FOL"
+            "project": "FOL",
+            "description": "Atualizar o orçamento. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           }
         ]
       },
@@ -236,32 +262,44 @@
             "title": "Corrigir o login",
             "who": "Daniel",
             "project": "APP",
-            "due": true
+            "due": true,
+            "description": "Corrigir o login. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Revisar o pull request",
             "who": "Laura",
-            "project": "APP"
+            "project": "APP",
+            "description": "Revisar o pull request. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Escrever as notas",
             "who": "self",
-            "project": "VER"
+            "project": "VER",
+            "description": "Escrever as notas. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           },
           {
             "title": "Atualizar o README",
             "who": "Marco",
-            "project": "APP"
+            "project": "APP",
+            "description": "Atualizar o README. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Testar o cadastro",
             "who": "self",
-            "project": "APP"
+            "project": "APP",
+            "description": "Testar o cadastro. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Marcar a versão",
             "who": "Laura",
-            "project": "VER"
+            "project": "VER",
+            "description": "Marcar a versão. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           }
         ]
       },
@@ -294,32 +332,44 @@
             "title": "Gravar o protótipo",
             "who": "self",
             "project": "PLC",
-            "due": true
+            "due": true,
+            "description": "Gravar o protótipo. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Encomendar sensores",
             "who": "Nina",
-            "project": "LAB"
+            "project": "LAB",
+            "description": "Encomendar sensores. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Medir a tensão",
             "who": "David",
-            "project": "PLC"
+            "project": "PLC",
+            "description": "Medir a tensão. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           },
           {
             "title": "Etiquetar os cabos",
             "who": "Rosa",
-            "project": "LAB"
+            "project": "LAB",
+            "description": "Etiquetar os cabos. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Registrar o teste",
             "who": "self",
-            "project": "PLC"
+            "project": "PLC",
+            "description": "Registrar o teste. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Devolver as peças",
             "who": "David",
-            "project": "LAB"
+            "project": "LAB",
+            "description": "Devolver as peças. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           }
         ]
       },
@@ -352,32 +402,44 @@
             "title": "Comparar três cotações",
             "who": "self",
             "project": "PED",
-            "due": true
+            "due": true,
+            "description": "Comparar três cotações. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Confirmar a entrega",
             "who": "Sara",
-            "project": "PED"
+            "project": "PED",
+            "description": "Confirmar a entrega. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Contar o estoque",
             "who": "Ana",
-            "project": "EST"
+            "project": "EST",
+            "description": "Contar o estoque. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           },
           {
             "title": "Aprovar a compra",
             "who": "Pedro",
-            "project": "PED"
+            "project": "PED",
+            "description": "Aprovar a compra. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Ligar para o fornecedor",
             "who": "self",
-            "project": "PED"
+            "project": "PED",
+            "description": "Ligar para o fornecedor. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Atualizar a reposição",
             "who": "Ana",
-            "project": "EST"
+            "project": "EST",
+            "description": "Atualizar a reposição. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           }
         ]
       },
@@ -410,32 +472,44 @@
             "title": "Ligar para o lead",
             "who": "Laura",
             "project": "FUN",
-            "due": true
+            "due": true,
+            "description": "Ligar para o lead. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Enviar a proposta",
             "who": "self",
-            "project": "FUN"
+            "project": "FUN",
+            "description": "Enviar a proposta. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Retomar o orçamento",
             "who": "Marco",
-            "project": "FUN"
+            "project": "FUN",
+            "description": "Retomar o orçamento. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           },
           {
             "title": "Atualizar a conta",
             "who": "Marta",
-            "project": "CTA"
+            "project": "CTA",
+            "description": "Atualizar a conta. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "medium"
           },
           {
             "title": "Marcar a chamada",
             "who": "self",
-            "project": "FUN"
+            "project": "FUN",
+            "description": "Marcar a chamada. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "easy"
           },
           {
             "title": "Fechar a proposta",
             "who": "Laura",
-            "project": "CTA"
+            "project": "CTA",
+            "description": "Fechar a proposta. Detalhe o que falta, faça e marque a tarefa quando terminar.",
+            "difficulty": "hard"
           }
         ]
       }
@@ -554,24 +628,78 @@
         "nameSuggestion": "Operações"
       },
       "sampleTasks": {
-        "completeCheck": "Conclua esta tarefa clicando no check",
-        "askAiWeek": "Peça à IA para montar o plano da semana",
-        "payBill": "Pagar uma conta",
-        "bookAppointment": "Marcar um compromisso",
-        "buyGroceries": "Fazer compras",
-        "planWeekend": "Planejar o fim de semana",
-        "countStockShelfA": "Contar estoque na prateleira A",
-        "logSupplierDeliveries": "Registrar entregas do fornecedor",
-        "restockOutOfStock": "Repor itens em falta",
-        "reviewNearExpiry": "Revisar produtos perto do vencimento",
-        "reviewPendingPr": "Revisar o PR pendente",
-        "fixReportedBug": "Corrigir o bug reportado",
-        "prepareWeekRelease": "Preparar o release desta semana",
-        "writeReleaseNotes": "Escrever as notas da versão",
-        "checkEquipmentStatus": "Verificar estado dos equipamentos",
-        "updateShiftProcedure": "Atualizar o procedimento do turno",
-        "walkTheFloor": "Percorrer o piso",
-        "confirmOpeningChecklist": "Confirmar checklist de abertura"
+        "completeCheck": {
+          "title": "Conclua esta tarefa clicando no check",
+          "description": "Toque no check do cartão (ou arraste para Concluído) para marcar como feita — é o atalho mais rápido do dia a dia."
+        },
+        "askAiWeek": {
+          "title": "Peça à IA para montar o plano da semana",
+          "description": "Abra Pedir à IA, descreva a semana em uma frase e revise os rascunhos antes de aceitar no quadro."
+        },
+        "payBill": {
+          "title": "Pagar uma conta",
+          "description": "Escolha uma fatura em aberto, confira o valor e registre o pagamento quando estiver quitada."
+        },
+        "bookAppointment": {
+          "title": "Marcar um compromisso",
+          "description": "Escolha data e horário, confirme com a outra pessoa e anote o local ou o link da chamada."
+        },
+        "buyGroceries": {
+          "title": "Fazer compras",
+          "description": "Monte a lista do que falta em casa, passe no mercado e risque os itens conforme for pegando."
+        },
+        "planWeekend": {
+          "title": "Planejar o fim de semana",
+          "description": "Defina um ou dois planos (passeio, descanso, tarefas) e combine com quem for junto."
+        },
+        "countStockShelfA": {
+          "title": "Contar estoque na prateleira A",
+          "description": "Conte as unidades na prateleira A e anote a quantidade real no sistema ou na planilha da loja."
+        },
+        "logSupplierDeliveries": {
+          "title": "Registrar entregas do fornecedor",
+          "description": "Confira o que chegou, marque divergências e registre a entrega com data e fornecedor."
+        },
+        "restockOutOfStock": {
+          "title": "Repor itens em falta",
+          "description": "Identifique rupturas na gôndola, busque no estoque e reponha o que estiver zerado na frente."
+        },
+        "reviewNearExpiry": {
+          "title": "Revisar produtos perto do vencimento",
+          "description": "Separe itens próximos do vencimento, priorize a venda ou o descarte e atualize o estoque."
+        },
+        "reviewPendingPr": {
+          "title": "Revisar o PR pendente",
+          "description": "Abra o pull request em aberto, revise o diff e deixe aprovação ou comentários claros."
+        },
+        "fixReportedBug": {
+          "title": "Corrigir o bug reportado",
+          "description": "Reproduza o bug, isole a causa e abra um PR com o fix + um teste mínimo se fizer sentido."
+        },
+        "prepareWeekRelease": {
+          "title": "Preparar o release desta semana",
+          "description": "Feche o checklist de release: versão, changelog, ambiente e quem valida o deploy."
+        },
+        "writeReleaseNotes": {
+          "title": "Escrever as notas da versão",
+          "description": "Liste o que mudou para o usuário final em linguagem clara — sem jargão interno."
+        },
+        "checkEquipmentStatus": {
+          "title": "Verificar estado dos equipamentos",
+          "description": "Faça a ronda dos equipamentos críticos e anote o que precisa de manutenção ou troca."
+        },
+        "updateShiftProcedure": {
+          "title": "Atualizar o procedimento do turno",
+          "description": "Revise o procedimento atual, atualize os passos desatualizados e avise o time do turno."
+        },
+        "walkTheFloor": {
+          "title": "Percorrer o piso",
+          "description": "Ande pela área operacional, note riscos ou gargalos e registre o que precisa de ação."
+        },
+        "confirmOpeningChecklist": {
+          "title": "Confirmar checklist de abertura",
+          "description": "Percorra a lista de abertura do dia e marque cada item só depois de conferir no local."
+        }
       },
       "seedProjects": {
         "personal": [

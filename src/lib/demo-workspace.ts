@@ -7,6 +7,7 @@ import type {
   ManagedProject,
   OperatorAlert,
   Task,
+  TaskDifficulty,
   TaskStatus,
   User,
 } from "@/domain/types";
@@ -26,7 +27,14 @@ export const DEMO_PROFILE_EMAIL = "demo@sirrelay.local";
 export type DemoPreset = {
   teammates: string[];
   projects: { name: string; acronym: string; categories: string[] }[];
-  tasks: { title: string; who: string; project: string; due?: boolean }[];
+  tasks: {
+    title: string;
+    who: string;
+    project: string;
+    due?: boolean;
+    description?: string;
+    difficulty?: TaskDifficulty;
+  }[];
 };
 
 export type DemoPresetOption = {
@@ -60,16 +68,21 @@ function nowIso(): string {
   return new Date().toISOString();
 }
 
-function makeTask(title: string, assignee: DemoMember, sortOrder: number): Task {
+function makeTask(
+  title: string,
+  assignee: DemoMember,
+  sortOrder: number,
+  extras?: { description?: string; difficulty?: TaskDifficulty | null },
+): Task {
   const now = nowIso();
   return {
     id: nid("demo-task"),
     title,
-    description: "",
+    description: (extras?.description ?? "").trim().slice(0, 10_000),
     assigneeId: assignee.id,
     assigneeName: assignee.name,
     status: "todo",
-    difficulty: null,
+    difficulty: extras?.difficulty ?? null,
     dueDate: null,
     sortOrder,
     projectId: null,
@@ -79,6 +92,12 @@ function makeTask(title: string, assignee: DemoMember, sortOrder: number): Task 
     updatedAt: now,
     createdAt: now,
   };
+}
+
+function asDifficulty(value: unknown): TaskDifficulty | undefined {
+  return value === "easy" || value === "medium" || value === "hard"
+    ? value
+    : undefined;
 }
 
 function asStringList(value: unknown): string[] | null {
@@ -125,7 +144,19 @@ export function parseDemoPresets(raw: unknown): DemoPresetOption[] {
       const project = typeof task.project === "string" ? parseProjectAcronym(task.project) : null;
       const whoOk = who.toLowerCase() === "self" || people.has(who.toLowerCase());
       if (!title || !whoOk || !project || !known.has(project)) continue;
-      tasks.push({ title, who, project, due: task.due === true });
+      const description =
+        typeof task.description === "string"
+          ? task.description.trim().slice(0, 10_000)
+          : undefined;
+      const difficulty = asDifficulty(task.difficulty);
+      tasks.push({
+        title,
+        who,
+        project,
+        due: task.due === true,
+        ...(description ? { description } : {}),
+        ...(difficulty ? { difficulty } : {}),
+      });
     }
     if (tasks.length === 0) continue;
     options.push({ id, label, seed: { teammates, projects, tasks } });
@@ -172,7 +203,10 @@ export function createDemoWorkspace(visitorName: string, preset: DemoPreset): De
   const tasks = preset.tasks.map((seed, i) => {
     const assignee =
       seed.who.toLowerCase() === "self" ? self : (byName.get(seed.who.toLowerCase()) ?? self);
-    const task = makeTask(seed.title, assignee, i);
+    const task = makeTask(seed.title, assignee, i, {
+      description: seed.description,
+      difficulty: seed.difficulty,
+    });
     const project = byAcronym.get(seed.project);
     if (project) {
       task.projectId = project.id;

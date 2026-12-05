@@ -7,7 +7,8 @@ import { authShellStyles } from "@/components/layout/auth-shell.styles";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
-import { Input, Label } from "@/components/ui/input";
+import { Label } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { noIndexMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = noIndexMetadata;
@@ -58,20 +59,18 @@ export default async function ResetPasswordPage({
                 <input type="hidden" name="token" value={token} />
                 <div>
                   <Label htmlFor="newPassword">{t("auth.newPassword")}</Label>
-                  <Input
+                  <PasswordInput
                     id="newPassword"
                     name="newPassword"
-                    type="password"
                     required
                     autoComplete="new-password"
                   />
                 </div>
                 <div>
                   <Label htmlFor="confirmPassword">{t("auth.confirmPassword")}</Label>
-                  <Input
+                  <PasswordInput
                     id="confirmPassword"
                     name="confirmPassword"
-                    type="password"
                     required
                     autoComplete="new-password"
                   />

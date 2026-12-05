@@ -1065,7 +1065,7 @@
     "aboutTitle": "Acerca de",
     "aboutHelp": "Ayuda",
     "aboutOtherProducts": "Otros productos de Sir",
-    "aboutSiblingLink": "SLearn · Practica inglés con vídeos cortos ↗",
+    "aboutSiblingLink": "SLearn · Mejora el listening con un juego ↗",
     "dangerTitle": "Zona de peligro",
     "dangerLead": "Acciones permanentes de la cuenta.",
     "sessionsTitle": "Sesiones",
@@ -1123,9 +1123,8 @@
   "landing": {
     "headerNav": "Navegación del sitio",
     "footerNav": "Enlaces del pie",
-    "eyebrow": "Solo, en grupo o en equipo",
-    "heroTitle": "Organiza tu trabajo. Mira lo que falta.",
-    "heroSubtitle": "Asigna tareas y sigue el progreso — solo o en grupo. La IA puede montar un plan concreto desde una nota corta.",
+    "heroTitle": "Organiza tus actividades. Mira lo que falta.",
+    "heroSubtitle": "Tareas individuales y de equipo en un solo lugar — con IA en la web y agentes MCP en el editor cuando quieras ayuda.",
     "contactLead": "¿Dudas, ideas de implementación o más información? Usa",
     "demoAria": "Vista previa del tablero SRelay",
     "demoUrl": "app.sirrelay.com/{locale}/tasks",
@@ -1136,7 +1135,7 @@
     "demoPause": "Pausar",
     "demoPlay": "Reproducir",
     "featuresTitle": "Claridad en el trabajo",
-    "featuresLead": "Tareas y fechas — con la IA cuando ayuda.",
+    "featuresLead": "Organiza el día a día — con IA y agentes cuando ayudan.",
     "feature": {
       "simple": {
         "title": "Tablero o lista",
@@ -1153,12 +1152,12 @@
     },
     "footerCopy": "© {year} Sir",
     "productsNav": "Otros productos de Sir",
-    "siblingLink": "SLearn · Practica inglés con vídeos cortos ↗",
+    "siblingLink": "SLearn · Mejora el listening con un juego ↗",
     "faqTitle": "Preguntas frecuentes",
     "faq": {
       "what": {
         "q": "¿Qué es SRelay?",
-        "a": "Un tablero de tareas simple — asigna trabajo, sigue el progreso, lejos de métricas de productividad."
+        "a": "Un lugar para organizar actividades individuales y en equipo: tareas, fechas y progreso — con IA en la web y agentes MCP en el editor. Sin métricas de productividad."
       },
       "groups": {
         "q": "¿Cómo funcionan los grupos?",

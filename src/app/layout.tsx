@@ -7,7 +7,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const APP_DESCRIPTION =
-  "Organize work alone or with any team. Assign tasks, follow what's left — without productivity theater.";
+  "Organize solo and team activities in one place — with Ask AI on the web and MCP agents in your editor when you want help.";
 
 export const viewport: Viewport = {
   themeColor: "#F7F4E9",

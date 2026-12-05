@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "SRelay",
     short_name: "SRelay",
     description:
-      "Organize work alone or with any team. Assign tasks, follow what's left — without productivity theater.",
+      "Organize solo and team activities in one place — with Ask AI on the web and MCP agents in your editor when you want help.",
     start_url: "/",
     scope: "/",
     display: "standalone",

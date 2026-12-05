@@ -1065,7 +1065,7 @@
     "aboutTitle": "About",
     "aboutHelp": "Help",
     "aboutOtherProducts": "Other Sir products",
-    "aboutSiblingLink": "SLearn · Practice English with short videos ↗",
+    "aboutSiblingLink": "SLearn · Get better at listening, in a game ↗",
     "dangerTitle": "Danger zone",
     "dangerLead": "Permanent account actions.",
     "sessionsTitle": "Sessions",
@@ -1123,9 +1123,8 @@
   "landing": {
     "headerNav": "Site navigation",
     "footerNav": "Footer links",
-    "eyebrow": "Solo, a group, or a team",
-    "heroTitle": "Organize your work. See what's left.",
-    "heroSubtitle": "Assign tasks and follow progress — alone or with a group. Ask AI can draft a concrete plan from a short note.",
+    "heroTitle": "Organize your activities. See what's left.",
+    "heroSubtitle": "Solo and team tasks in one place — with Ask AI on the web and MCP agents in your editor when you want help.",
     "contactLead": "Questions, implementation ideas, or more information? Use",
     "demoAria": "SRelay board preview",
     "demoUrl": "app.sirrelay.com/{locale}/tasks",
@@ -1136,7 +1135,7 @@
     "demoPause": "Pause",
     "demoPlay": "Play",
     "featuresTitle": "Clarity in the work",
-    "featuresLead": "Tasks and due dates — with Ask AI when it helps.",
+    "featuresLead": "Organize day-to-day work — with AI and agents when they help.",
     "feature": {
       "simple": {
         "title": "Board or list",
@@ -1153,12 +1152,12 @@
     },
     "footerCopy": "© {year} Sir",
     "productsNav": "Other Sir products",
-    "siblingLink": "SLearn · Practice English with short videos ↗",
+    "siblingLink": "SLearn · Get better at listening, in a game ↗",
     "faqTitle": "FAQ",
     "faq": {
       "what": {
         "q": "What is SRelay?",
-        "a": "A simple task board — assign work, follow progress, stay clear of productivity metrics."
+        "a": "A place to organize solo and team activities: tasks, due dates, and progress — with Ask AI on the web and MCP agents in your editor. No productivity metrics."
       },
       "groups": {
         "q": "How do groups work?",

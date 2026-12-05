@@ -15,9 +15,7 @@ export const landingStyles = {
   main: "flex-1",
   hero: "mx-auto w-full max-w-6xl px-4 py-12 md:px-6 md:py-20",
   heroGrid: "grid items-center gap-10 lg:grid-cols-2 lg:gap-16",
-  eyebrow:
-    "inline-flex rounded-full bg-brand-accent-soft px-3 py-1 text-xs font-medium text-brand-accent",
-  heroTitle: "mt-4 text-4xl font-semibold tracking-tight text-balance md:text-5xl",
+  heroTitle: "text-4xl font-semibold tracking-tight text-balance md:text-5xl",
   heroSubtitle: "mt-4 max-w-prose text-lg text-[var(--text-muted)] md:text-xl",
   heroActions: "mt-8 flex flex-wrap items-center gap-x-5 gap-y-3",
   contactNote: "border-t border-[var(--border)] bg-surface-bg",

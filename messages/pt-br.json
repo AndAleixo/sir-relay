@@ -1065,7 +1065,7 @@
     "aboutTitle": "Sobre",
     "aboutHelp": "Ajuda",
     "aboutOtherProducts": "Outros produtos da Sir",
-    "aboutSiblingLink": "SLearn · Pratique inglês com vídeos curtos ↗",
+    "aboutSiblingLink": "SLearn · Melhore o listening com um jogo ↗",
     "dangerTitle": "Zona de risco",
     "dangerLead": "Ações permanentes na conta.",
     "sessionsTitle": "Sessões",
@@ -1123,9 +1123,8 @@
   "landing": {
     "headerNav": "Navegação do site",
     "footerNav": "Links do rodapé",
-    "eyebrow": "Sozinho, em grupo ou em equipe",
-    "heroTitle": "Organize seu trabalho. Veja o que falta.",
-    "heroSubtitle": "Atribua tarefas e acompanhe o progresso — sozinho ou em grupo. A IA pode montar um plano concreto a partir de uma nota curta.",
+    "heroTitle": "Organize suas atividades. Veja o que falta.",
+    "heroSubtitle": "Tarefas individuais e em grupo num só lugar — com IA na web e agentes MCP no editor quando quiser ajuda.",
     "contactLead": "Dúvidas, ideias de implementação ou mais informações? Use",
     "demoAria": "Pré-visualização do quadro SRelay",
     "demoUrl": "app.sirrelay.com/{locale}/tasks",
@@ -1136,7 +1135,7 @@
     "demoPause": "Pausar",
     "demoPlay": "Reproduzir",
     "featuresTitle": "Clareza no trabalho",
-    "featuresLead": "Tarefas e prazos — com a IA quando ajuda.",
+    "featuresLead": "Organize o dia a dia — com IA e agentes quando ajuda.",
     "feature": {
       "simple": {
         "title": "Quadro ou lista",
@@ -1153,12 +1152,12 @@
     },
     "footerCopy": "© {year} Sir",
     "productsNav": "Outros produtos da Sir",
-    "siblingLink": "SLearn · Pratique inglês com vídeos curtos ↗",
+    "siblingLink": "SLearn · Melhore o listening com um jogo ↗",
     "faqTitle": "Perguntas frequentes",
     "faq": {
       "what": {
         "q": "O que é o SRelay?",
-        "a": "Um quadro de tarefas simples — atribua trabalho, acompanhe o progresso, longe de métricas de produtividade."
+        "a": "Um lugar para organizar atividades individuais e em equipe: tarefas, prazos e progresso — com IA na web e agentes MCP no editor. Sem métricas de produtividade."
       },
       "groups": {
         "q": "Como funcionam os grupos?",

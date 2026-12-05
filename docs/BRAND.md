@@ -17,9 +17,10 @@
 | **Mark** | **SR** | Compact logo, favicon, Telegram avatar |
 | **Domain / tech** | `sirrelay.com` · `sir-relay` · `@SirRelayBot` | Hosting, packages, bot username (not the spoken product name) |
 
-**Tagline (optional):** *Relay work. Get it done.*
+**Mission:** Organize solo and team activities — with Ask AI on the web and MCP agents in the editor when help helps.  
+**Tagline (optional):** *Organize what’s left. Get it done.*
 
-**Marketing voice:** Calm and direct — solo, group, or any-size team. Avoid “small teams only” and KPI/“10× productivity” language. Landing and product UI share the same palette ([UIUX.md §2.0](./UIUX.md#20-marketing-landing)).
+**Marketing voice:** Calm and direct — solo or with a team. Avoid “small teams only” and KPI/“10× productivity” language. Landing and product UI share the same palette ([UIUX.md §2.0](./UIUX.md#20-marketing-landing)).
 
 ---
 

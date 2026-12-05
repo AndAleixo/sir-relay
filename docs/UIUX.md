@@ -63,7 +63,7 @@ Public page at `/[locale]` for logged-out visitors. Implemented in `src/componen
 ┌──────────────────────────────────────────────────────────────┐
 │  logo     [EN · ES · PT]              Log in · Sign up       │  ← sticky header
 ├──────────────────────────────────────────────────────────────┤
-│  Eyebrow · Headline · Subtitle                               │
+│  Headline · Subtitle                                         │
 │  [ Try demo ]                                                │
 │                                                              │
 │  ┌─ browser chrome ─────────────────────────────────────┐   │
@@ -83,7 +83,7 @@ Public page at `/[locale]` for logged-out visitors. Implemented in `src/componen
 | Element | Spec |
 |---------|------|
 | Header | Sticky. Desktop: logo, locale centered, Log in + Sign up. Mobile: compact mark, locale, then Log in + Sign up on one line |
-| Hero | Eyebrow, headline, subtitle (incl. optional Ask AI). One CTA: **Try demo** → `/demo` |
+| Hero | Headline, subtitle (incl. AI / MCP). One CTA: **Try demo** → `/demo` |
 | Demo | `/brand/demo.webm` (autoplay, muted, loop); CSS board fallback |
 | Features | Three cards — no measuring people · Ask AI when it helps · board or list |
 | Editor | Centered copy + two decorative previews: **IDE extension** (sidebar) and **MCP chat** — distinct from in-app Ask AI |

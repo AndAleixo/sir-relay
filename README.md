@@ -1,6 +1,6 @@
 # SRelay
 
-Tasks, due dates, and clarity for you or your team — with AI that helps create the tasks, no KPI dashboards or productivity theater.
+Organize solo and team activities in one place — with Ask AI on the web and MCP agents in your editor. No KPI dashboards or productivity theater.
 
 **App:** [app.sirrelay.com](https://app.sirrelay.com) · **Demo:** [app.sirrelay.com/en-gb/demo](https://app.sirrelay.com/en-gb/demo)
 

@@ -25,7 +25,7 @@
 
 ## 2. Color system
 
-**Principle:** ~70% cream paper + white cards, black text, warm structure, **yellow only as accent** (5–10% of UI). Paper `#F7F4E9` matches the share banner / OG.
+**Principle:** cream paper + white cards, black text, warm structure, **yellow only as accent** (5–10% of UI). Paper `#F7F4E9` matches the share banner / OG.
 
 ### 2.1 Core tokens
 

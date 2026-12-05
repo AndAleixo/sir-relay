@@ -36,7 +36,6 @@ export type AccountProfileProps = {
   sessions: AuthSessionInfo[];
   nameError?: string;
   passwordErrorMessage?: string | null;
-  deleteError?: string;
 };
 
 export function AccountProfile({
@@ -49,7 +48,6 @@ export function AccountProfile({
   sessions,
   nameError,
   passwordErrorMessage,
-  deleteError,
 }: AccountProfileProps) {
   const t = useTranslations();
   const aboutLink =
@@ -234,7 +232,7 @@ export function AccountProfile({
           <p className="text-xs text-[var(--text-muted)]">
             {t("profile.deleteAccountHint")}
           </p>
-          <DeleteAccountForm locale={locale} error={deleteError} />
+          <DeleteAccountForm locale={locale} />
         </CardBody>
       </Card>
 

@@ -98,8 +98,7 @@ Fluxo invite inválido: erro no formulário, header intacto (sem redirect/cookie
 | `/[locale]/projects` | Session + group | private | Project manager (both) · project writes operator · categories both |
 | `/[locale]/events`, `/events/activity`, `/settings` | Session + group | private | Alerts (both) · group activity + alert prefs (operator) |
 | `/[locale]/platform/login`, `/platform`, `/platform/audit`, … | Platform ops cookie | private | SirRelay platform admin (env credentials; not group chrome) |
-| `/[locale]/profile` | Session | private | Account (accessible without active group) |
-| `/[locale]/profile/delete` | Session | private | Hard-delete account confirm (P1-AUTH-15) |
+| `/[locale]/profile` | Session | private | Account + hard-delete danger zone (P1-AUTH-15; no active group required) |
 | `/[locale]/connect` | Session | private | API keys hub (create/list/delete) + deep-link IDE when a new key is revealed |
 
 **Backend (Phase 1–2 + P3-17):** Prisma + server actions · `/api/v1/health` · Telegram webhook · `/api/v1/client/*` (bearer board/tasks for the IDE extension and MCP) · SEC base + CSRF Origin guard in `proxy.ts` · outbound mail (`lib/mail` / Resend) · platform admin `/platform` · request id on security/auth logs (P2-MON-01) · ops runbook [DEPLOY](./DEPLOY-DIGITALOCEAN.md) (P2-OPS).

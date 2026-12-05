@@ -14,11 +14,10 @@ export default async function ProfilePage({
   searchParams: Promise<{
     passwordError?: string;
     nameError?: string;
-    deleteError?: string;
   }>;
 }) {
   const { locale } = await params;
-  const { passwordError, nameError, deleteError } = await searchParams;
+  const { passwordError, nameError } = await searchParams;
   const t = await getTranslations();
   const session = await requireSession(locale);
   const { teammates, users, auth } = getServices();
@@ -61,7 +60,6 @@ export default async function ProfilePage({
         sessions={sessions}
         nameError={nameError}
         passwordErrorMessage={passwordErrorMessage}
-        deleteError={deleteError}
       />
     </>
   );

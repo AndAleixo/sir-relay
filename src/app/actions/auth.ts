@@ -287,11 +287,15 @@ export async function profileChangePasswordForm(locale: string, formData: FormDa
   redirect(`/${locale}/profile?passwordChanged=1`);
 }
 
-export async function deleteAccountForm(locale: string, formData: FormData) {
+export type DeleteAccountState = { error: "invalid" | "failed" | null };
+
+export async function deleteAccountForm(
+  locale: string,
+  _prev: DeleteAccountState | undefined,
+  formData: FormData,
+): Promise<DeleteAccountState> {
   const password = String(formData.get("password") ?? "");
-  if (!password) {
-    redirect(`/${locale}/profile?deleteError=invalid`);
-  }
+  if (!password) return { error: "invalid" };
 
   const { auth } = getServices();
   const session = await auth.getSession();
@@ -303,9 +307,9 @@ export async function deleteAccountForm(locale: string, formData: FormData) {
     await auth.deleteAccount(session.user.id, password);
   } catch (err) {
     if (err instanceof Error && err.message === "Invalid password") {
-      redirect(`/${locale}/profile?deleteError=invalid`);
+      return { error: "invalid" };
     }
-    redirect(`/${locale}/profile?deleteError=failed`);
+    return { error: "failed" };
   }
 
   revalidatePath("/", "layout");

@@ -387,7 +387,7 @@ Route: `/[locale]/tasks/[id]`. Labeled `TaskFormFields` stack: title → assigne
 | Projects | `/projects` | Yes | Yes (request project; categories: add / archive) |
 | Events / activity | `/events…` | Yes | Alerts read-only; no group activity |
 | Profile / Settings | `/profile`, `/settings` | Yes | Yes |
-| Delete account | `/profile/delete` | Yes | Yes |
+| Delete account | `/profile` danger zone | Yes | Yes |
 | Join / change-password | `/join/[token]`, `/change-password` | Auth flows | Auth flows |
 | Privacy / Terms | `/privacy`, `/terms` | Public | Public (English pack) |
 | Accept terms | `/accept-terms` | Signed-in | When `needsLegalAccept` |
@@ -438,7 +438,7 @@ Primary nav tab (between Teammates and Events). Toolbar: hint + create/request (
 | API keys | Teaser → `/connect` (full create / copy once / delete lives on connect) |
 | Telegram | Link / unlink / new code · Open in Telegram |
 | Log out | Button |
-| Delete account | Ghost link next to Log out → `/profile/delete` · password + confirm (P1-AUTH-15) |
+| Delete account | Danger zone · one password + confirm (P1-AUTH-15) |
 
 ### 8.2 Settings (`/settings`)
 
@@ -446,7 +446,7 @@ Primary nav tab (between Teammates and Events). Toolbar: hint + create/request (
 |---------|---------|
 | General | Group name (operator); role (+ owner line); your fantasy name |
 | Notifications | Operator: alert toggles + Events link; teammate: hint + Events link; banner → Profile if unlinked |
-| Leave / delete | Leave · delete (owner) — [P1-GRP-09/10](./REQUIREMENTS.md#511-groups) |
+| Leave / delete | Shared password · leave · delete (owner) — [P1-GRP-09/10](./REQUIREMENTS.md#511-groups) |
 
 ### 8.3 Events (`/events`)
 

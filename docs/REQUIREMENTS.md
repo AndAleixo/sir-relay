@@ -142,7 +142,7 @@ Implement **one phase at a time**. Do not skip ahead unless explicitly requested
 | P1-AUTH-12 | Active group | Session holds `activeGroupId`; all app data (tasks, teammates, projects, alerts) scoped to active group |
 | P1-AUTH-13 | Sign-up merge | Match **`invited`** placeholder → set name + password on that row, `account_status → active`, keep memberships, consume open invite tokens; **reject** if email is already **`active`** (“Email taken”) |
 | P1-AUTH-14 | Post merge routing | After merge: set `activeGroupId` via pick-default (single group → that group; 2+ → last valid / null → `/groups`) → `resolveEntryPath` (teammate → `/tasks`) |
-| P1-AUTH-15 | Delete account | Profile link → `/profile/delete` · password confirm · leave every group (same succession as leave) · delete assignee tasks · reassign remaining `created_by` to group owner · hard-delete user · clear session · **Done** |
+| P1-AUTH-15 | Delete account | Profile danger zone · password confirm · leave every group (same succession as leave) · delete assignee tasks · reassign remaining `created_by` to group owner · hard-delete user · clear session · **Done** |
 
 ### 5.1.0 Try demo
 
@@ -401,7 +401,7 @@ telegram_activity   -- optional audit log for Telegram replies (not shown on web
 | `groups` | Yes | Yes | No active group; panel opens |
 | `privacy`, `terms` | Public | Public | Legal |
 | `join/[token]`, `change-password` | — | — | Auth flows |
-| `profile`, `profile/delete` | Yes | Yes | Global account · hard-delete confirm (P1-AUTH-15) |
+| `profile` | Yes | Yes | Global account · hard-delete in danger zone (P1-AUTH-15) |
 | `tasks` | My work / Team | My work / Team (edit own) | Board \| List |
 | `tasks` compose drawer (`?compose=manual\|ai`) | Yes | Yes (self only) | |
 | `tasks/[id]` | Yes | Own editable · others read-only | |
@@ -731,7 +731,7 @@ Base path: `/api/v1` · Error format: `{ "error": "code", "message": "string" }`
 | Compose drawer + optional AI suggest | Done — P1-TASK-01/15 · `TaskComposeDrawer` · `lib/ingest` · gate key+model · user plan quota (`basic`/`plus`) |
 | Group invitations (consent for active emails) | Done — P1-GRP-08/13/14 |
 | Sign-up merge (`invited` email) | Done — P1-AUTH-13/14 · `check:signup-merge` |
-| Delete account (`/profile/delete`) | Done — P1-AUTH-15 · `check:delete-account` |
+| Delete account (profile danger zone) | Done — P1-AUTH-15 · `check:delete-account` |
 | Transactional email (contact · verify · reset) | Done — P3-17 · `lib/mail` · `check:email-tokens` |
 | Prod local smoke | Done — ver [ENVIRONMENTS.md §2](./ENVIRONMENTS.md#2--prod-local-test-drive) |
 | Telegram webhook (link) | Done — P1-TG-01, P1-TG-06 |

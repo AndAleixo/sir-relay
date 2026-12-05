@@ -110,7 +110,7 @@ export function GroupDangerSettings({
               type="submit"
               formAction={deleteAction}
               disabled={pending}
-              variant="danger"
+              variant="severity"
               className={buttonCompact}
               onClick={(event) => {
                 if (!window.confirm(t("groups.deleteConfirm", { group: group.name }))) {

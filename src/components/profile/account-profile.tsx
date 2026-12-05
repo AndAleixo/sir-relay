@@ -145,7 +145,7 @@ export function AccountProfile({
         </CardBody>
       </Card>
 
-      <Card className="min-w-0 md:col-span-2">
+      <Card className="min-w-0">
         <CardHeader>
           <h2 className="text-sm font-semibold">{t("profile.linkKeySection")}</h2>
           <p className="mt-0.5 text-xs text-[var(--text-muted)]">
@@ -160,7 +160,7 @@ export function AccountProfile({
       </Card>
 
       {showTelegram ? (
-        <Card className="min-w-0 md:col-span-2">
+        <Card className="min-w-0">
           <CardHeader>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm font-semibold">{t("profile.telegramSection")}</h2>
@@ -221,7 +221,7 @@ export function AccountProfile({
         </Card>
       ) : null}
 
-      <Card className="min-w-0 md:col-span-2">
+      <Card className="min-w-0">
         <CardHeader>
           <h2 className="text-sm font-semibold">{t("profile.dangerTitle")}</h2>
           <p className="mt-0.5 text-xs text-[var(--text-muted)]">

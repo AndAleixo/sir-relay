@@ -27,6 +27,7 @@ function formErrorMessage(
   return t(`groups.${errorKeys[error as keyof typeof errorKeys]}`);
 }
 
+/** One password confirms either leave or delete group (SLearn DangerZone pattern). */
 export function GroupDangerSettings({
   locale,
   group,
@@ -39,17 +40,18 @@ export function GroupDangerSettings({
   showLeaveSuccessionHint?: boolean;
 }) {
   const t = useTranslations();
-  const [leaveState, leaveAction] = useActionState(
+  const [leaveState, leaveAction, leavePending] = useActionState(
     leaveGroupForm.bind(null, locale),
     emptyFormState,
   );
-  const [deleteState, deleteAction] = useActionState(
+  const [deleteState, deleteAction, deletePending] = useActionState(
     deleteGroupForm.bind(null, locale),
     emptyFormState,
   );
+  const pending = leavePending || deletePending;
   const errorMessage =
-    formErrorMessage(leaveState?.error, t) ??
-    formErrorMessage(deleteState?.error, t);
+    formErrorMessage(deleteState?.error, t) ??
+    formErrorMessage(leaveState?.error, t);
 
   return (
     <div className="space-y-3">
@@ -57,71 +59,70 @@ export function GroupDangerSettings({
         <Banner variant="warning">{t("settings.leaveSuccessionHint")}</Banner>
       ) : null}
 
-      {errorMessage ? (
-        <Banner variant="severity">{errorMessage}</Banner>
-      ) : null}
+      <form className="space-y-3">
+        <input type="hidden" name="groupId" value={group.id} />
 
-      <div>
-        <p className="text-sm text-[var(--text-primary)]">{t("groups.leave")}</p>
-        <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-          {t("settings.leaveHint", { group: group.name })}
-        </p>
-        <form
-          action={leaveAction}
-          className="mt-2 space-y-2"
-          onSubmit={(event) => {
-            if (!window.confirm(t("groups.leaveConfirm", { group: group.name }))) {
-              event.preventDefault();
-            }
-          }}
-        >
-          <input type="hidden" name="groupId" value={group.id} />
-          <div>
-            <Label htmlFor="leavePassword">{t("auth.currentPassword")}</Label>
-            <PasswordInput
-              id="leavePassword"
-              name="password"
-              required
-              autoComplete="current-password"
-            />
-          </div>
-          <Button type="submit" variant="secondary" className={buttonCompact}>
-            {t("groups.leave")}
-          </Button>
-        </form>
-      </div>
-
-      {isOwner ? (
-        <div className="border-t border-[var(--border)] pt-3">
-          <p className="text-sm text-[var(--text-primary)]">{t("groups.delete")}</p>
-          <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-            {t("settings.deleteHint", { group: group.name })}
+        <div className="space-y-1">
+          <p className="text-sm text-[var(--text-primary)]">{t("groups.leave")}</p>
+          <p className="text-xs text-[var(--text-muted)]">
+            {t("settings.leaveHint", { group: group.name })}
           </p>
-          <form
-            action={deleteAction}
-            className="mt-2 space-y-2"
-            onSubmit={(event) => {
-              if (!window.confirm(t("groups.deleteConfirm", { group: group.name }))) {
+        </div>
+
+        {isOwner ? (
+          <div className="space-y-1">
+            <p className="text-sm text-[var(--text-primary)]">{t("groups.delete")}</p>
+            <p className="text-xs text-[var(--text-muted)]">
+              {t("settings.deleteHint", { group: group.name })}
+            </p>
+          </div>
+        ) : null}
+
+        <div>
+          <Label htmlFor="groupDangerPassword">{t("settings.passwordToConfirm")}</Label>
+          <PasswordInput
+            id="groupDangerPassword"
+            name="password"
+            required
+            autoComplete="current-password"
+          />
+        </div>
+
+        {errorMessage ? <Banner variant="severity">{errorMessage}</Banner> : null}
+
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <Button
+            type="submit"
+            formAction={leaveAction}
+            disabled={pending}
+            variant="secondary"
+            className={buttonCompact}
+            onClick={(event) => {
+              if (!window.confirm(t("groups.leaveConfirm", { group: group.name }))) {
                 event.preventDefault();
               }
             }}
           >
-            <input type="hidden" name="groupId" value={group.id} />
-            <div>
-              <Label htmlFor="deleteGroupPassword">{t("auth.currentPassword")}</Label>
-              <PasswordInput
-                id="deleteGroupPassword"
-                name="password"
-                required
-                autoComplete="current-password"
-              />
-            </div>
-            <Button type="submit" variant="severity" className={buttonCompact}>
+            {t("groups.leave")}
+          </Button>
+          {isOwner ? (
+            <Button
+              type="submit"
+              formAction={deleteAction}
+              disabled={pending}
+              variant="danger"
+              className={buttonCompact}
+              onClick={(event) => {
+                if (!window.confirm(t("groups.deleteConfirm", { group: group.name }))) {
+                  event.preventDefault();
+                }
+              }}
+            >
               {t("groups.delete")}
             </Button>
-          </form>
+          ) : null}
         </div>
-      ) : null}
+      </form>
     </div>
   );
 }

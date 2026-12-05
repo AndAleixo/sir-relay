@@ -290,7 +290,7 @@ export async function profileChangePasswordForm(locale: string, formData: FormDa
 export async function deleteAccountForm(locale: string, formData: FormData) {
   const password = String(formData.get("password") ?? "");
   if (!password) {
-    redirect(`/${locale}/profile/delete?error=invalid`);
+    redirect(`/${locale}/profile?deleteError=invalid`);
   }
 
   const { auth } = getServices();
@@ -303,9 +303,9 @@ export async function deleteAccountForm(locale: string, formData: FormData) {
     await auth.deleteAccount(session.user.id, password);
   } catch (err) {
     if (err instanceof Error && err.message === "Invalid password") {
-      redirect(`/${locale}/profile/delete?error=invalid`);
+      redirect(`/${locale}/profile?deleteError=invalid`);
     }
-    redirect(`/${locale}/profile/delete?error=failed`);
+    redirect(`/${locale}/profile?deleteError=failed`);
   }
 
   revalidatePath("/", "layout");

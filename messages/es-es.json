@@ -984,6 +984,7 @@
     "timezoneAmericaSaoPaulo": "São Paulo",
     "dangerZone": "Abandonar o eliminar",
     "dangerZoneHint": "Estas acciones aplican solo a {group}, tu grupo actual.",
+    "passwordToConfirm": "Tu contraseña",
     "leaveHint": "Sal de {group}. Las tareas que tienes asignadas aquí se eliminarán.",
     "deleteHint": "Elimina {group} permanentemente, con todas sus tareas, compañeros y alertas.",
     "alertTaskDone": "Compañero completó una tarea",

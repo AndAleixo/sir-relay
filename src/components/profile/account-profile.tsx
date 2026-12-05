@@ -11,6 +11,7 @@ import {
 } from "@/app/actions/auth";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { PasswordFormFields } from "@/components/auth/password-form-fields";
+import { DeleteAccountForm } from "@/components/profile/delete-account-form";
 import { ProfileAvatarEditor } from "@/components/profile/profile-avatar-editor";
 import { RegenerateTelegramLinkButton } from "@/components/profile/regenerate-telegram-link-button";
 import { CopyLinkButton } from "@/components/teammates/copy-link-button";
@@ -35,6 +36,7 @@ export type AccountProfileProps = {
   sessions: AuthSessionInfo[];
   nameError?: string;
   passwordErrorMessage?: string | null;
+  deleteError?: string;
 };
 
 export function AccountProfile({
@@ -47,6 +49,7 @@ export function AccountProfile({
   sessions,
   nameError,
   passwordErrorMessage,
+  deleteError,
 }: AccountProfileProps) {
   const t = useTranslations();
   const aboutLink =
@@ -227,14 +230,11 @@ export function AccountProfile({
             {t("profile.dangerLead")}
           </p>
         </CardHeader>
-        <CardBody>
-          <ButtonLink
-            href={`/${locale}/profile/delete`}
-            variant="ghost"
-            className="w-full text-[var(--danger)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] sm:w-auto"
-          >
-            {t("profile.deleteAccount")}
-          </ButtonLink>
+        <CardBody className="space-y-3">
+          <p className="text-xs text-[var(--text-muted)]">
+            {t("profile.deleteAccountHint")}
+          </p>
+          <DeleteAccountForm locale={locale} error={deleteError} />
         </CardBody>
       </Card>
 

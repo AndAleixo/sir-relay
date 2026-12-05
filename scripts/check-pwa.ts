@@ -11,8 +11,8 @@ const m = manifest();
 assert.equal(m.name, "SRelay");
 assert.equal(m.short_name, "SRelay");
 assert.equal(m.display, "standalone");
-assert.equal(m.theme_color, "#EAB308");
-assert.equal(m.background_color, "#F5F5F5");
+assert.equal(m.theme_color, "#F7F4E9");
+assert.equal(m.background_color, "#F7F4E9");
 assert.equal(m.start_url, "/");
 
 const icons = m.icons ?? [];

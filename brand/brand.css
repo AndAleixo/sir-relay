@@ -8,12 +8,12 @@
   --brand-accent-hover: #ca8a04;
   --brand-accent-soft: #fef9c3;
 
-  /* Neutrals */
+  /* Neutrals — warm paper (banner/OG cream), white cards, warm line/muted */
   --text-primary: #0a0a0a;
-  --text-muted: #6b7280;
-  --surface-bg: #f5f5f5;
+  --text-muted: #5c574a;
+  --surface-bg: #f7f4e9;
   --surface-card: #ffffff;
-  --border: #e5e5e5;
+  --border: #e7e1cf;
   --gray-strong: #525252;
 
   /* Status (Kanban) */

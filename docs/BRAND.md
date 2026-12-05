@@ -1,7 +1,7 @@
 # Sir — Brand & Visual Identity
 
 **SRelay** visual and voice guidelines (product of **Sir**).  
-**Palette:** white, black, yellow (gold/amber), gray.
+**Palette:** cream paper, white cards, black, yellow (gold/amber), warm gray.
 
 **Companion docs:** [UIUX.md](./UIUX.md) (UI usage) · [REQUIREMENTS.md](./REQUIREMENTS.md) (P1-UI-01) · [README.md](../README.md)
 
@@ -25,7 +25,7 @@
 
 ## 2. Color system
 
-**Principle:** ~70% white/light gray surfaces, black text, gray structure, **yellow only as accent** (5–10% of UI).
+**Principle:** ~70% cream paper + white cards, black text, warm structure, **yellow only as accent** (5–10% of UI). Paper `#F7F4E9` matches the share banner / OG.
 
 ### 2.1 Core tokens
 
@@ -35,10 +35,10 @@
 | `--brand-accent-hover` | `#CA8A04` | Button / link hover |
 | `--brand-accent-soft` | `#FEF9C3` | Subtle highlight backgrounds |
 | `--text-primary` | `#0A0A0A` | Headings, body |
-| `--text-muted` | `#6B7280` | Labels, secondary text |
-| `--surface-bg` | `#F5F5F5` | App background |
-| `--surface-card` | `#FFFFFF` | Cards, Kanban columns |
-| `--border` | `#E5E5E5` | Dividers, column borders |
+| `--text-muted` | `#5C574A` | Labels, secondary text (warm, on cream) |
+| `--surface-bg` | `#F7F4E9` | App / page background (paper) |
+| `--surface-card` | `#FFFFFF` | Cards, inputs, modals, Kanban columns |
+| `--border` | `#E7E1CF` | Dividers, borders on cream |
 | `--gray-strong` | `#525252` | Emphasis without black |
 
 ### 2.2 Status (Kanban & badges)
@@ -216,7 +216,7 @@ SVG logos embed `Inter` with system-ui fallback until web fonts load in app.
 | Card radius | `8px` |
 | Button radius | `6px` |
 | Primary button | bg `#EAB308`, text `#0A0A0A`, hover `#CA8A04` |
-| Page layout | `#F5F5F5` bg, white cards, gray borders |
+| Page layout | `#F7F4E9` paper, white cards, warm borders |
 | Kanban | White columns on gray bg; yellow accent on In progress column header |
 
 ### Env overrides (optional)

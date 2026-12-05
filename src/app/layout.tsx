@@ -10,7 +10,7 @@ const APP_DESCRIPTION =
   "Organize work alone or with any team. Assign tasks, follow what's left — without productivity theater.";
 
 export const viewport: Viewport = {
-  themeColor: "#EAB308",
+  themeColor: "#F7F4E9",
   width: "device-width",
   initialScale: 1,
 };

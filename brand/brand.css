@@ -1,6 +1,6 @@
 /**
- * SirRelay brand tokens — import in app globals or Tailwind preset.
- * See docs/BRAND.md for usage guidelines.
+ * SRelay runtime tokens — keep aligned with sir-hq/brand/tokens.css.
+ * Product delta: docs/BRAND.md · Parent: sir-hq/docs/BRAND.md
  */
 :root {
   /* Core brand */
